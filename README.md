@@ -6,12 +6,13 @@ Give your coding assistant a shared playbook for product documentation, design,
 engineering, testing, security, databases and deployment. Use short commands such
 as **VPAD PO**, **VPAD UI UX**, **VPAD V** and **VPAD VI** in the assistant.
 
-VAAPAD 0.1 is a working command-line tool plus portable AI workflows, with **17
-modes and 110 starting controls**. It has no runtime dependencies, telemetry,
-model calls or API-key requirement. It is not an autonomous hosted agent: your
+VAAPAD 0.2 is a working command-line tool plus portable AI workflows, with **17
+modes and 110 starting controls**. The Python core has no runtime dependencies,
+telemetry, model calls or API-key requirement. Optional deep scans use separately
+installed tools. It is not an autonomous hosted agent: your
 coding assistant performs the code review, redesign and implementation using
-its own tools and permissions. The local scanner runs a small set of source
-heuristics; the full checklist requires further review and testing.
+its own tools and permissions. Local heuristics and opt-in OSV-Scanner, Gitleaks
+and Semgrep integrations collect leads; the full checklist requires further review and testing.
 
 ## Start by pasting a link
 
@@ -91,6 +92,31 @@ The CLI supports those names as execution-brief aliases, case-insensitively:
 that actually runs the local heuristics.** `vpad prompt VI` prints the remediation
 workflow. `UIUX`, `UI`, `UX`, `FRONTEND`, `BACKEND`, `TEST` and `SECURITY` are aliases.
 
+## Deeper scanner integrations
+
+Install OSV-Scanner 2.x, Gitleaks 8.x and Semgrep 1.x from their official
+distributions, then run:
+
+```bash
+vpad audit /path/to/app --allow-network --format json --output audit.json
+vpad gate audit.json
+```
+
+Choose individual checks with `--scanner dependencies`, `--scanner secrets`, or
+`--scanner code`; repeat the option to combine them. `--allow-network` permits
+dependency metadata queries to advisory services. Code analysis uses bundled
+Python/JavaScript/TypeScript rules locally with metrics and version checks off.
+Git history scanning checks all locally reachable refs and HEAD. Tools do not
+install dependencies, run build scripts, verify live credentials or apply fixes.
+
+Every requested adapter records its version, status and coverage. Missing tools,
+timeouts, shallow history, partial scans and invalid output stay open and block
+the gate even with `--allow-unchecked`. Exit `2` means incomplete/failed execution;
+exit `1` means completed scans found leads at the selected severity or a source
+budget was reached. No-match results never verify a security control.
+
+See [installation, privacy, coverage and scanner tests](docs/scanners.md).
+
 ## Evidence and release gates
 
 ```bash
@@ -113,9 +139,9 @@ does not approve a release. A clean heuristic scan leaves all 110 controls open.
 - Source checks produce **suspected leads**, without recording matched source
   values. No match is not a pass. Tests, examples and intentionally public APIs
   can produce leads that need context.
-- The scanner does not execute application code, contact a website, query a live
-  database, inspect Git history, fetch advisory databases or scan infrastructure.
-  The AI workflows specify how to perform those reviews with suitable tools and access.
+- `vpad scan` stays offline and uses no external scanners. `vpad audit` can invoke
+  the documented integrations; it does not execute application code, query a
+  live database, probe websites or scan deployed infrastructure.
 - Local fixes happen through your coding assistant. Live testing, production
   writes, destructive migrations and credential rotation require specific scope
   and authorization. User changes must be preserved.
@@ -134,6 +160,7 @@ does not approve a release. A clean heuristic scan leaves all 110 controls open.
 - [Product brief](docs/product.md) · [Privacy and policy intake](docs/policy-intake.md)
 - [Roadmap](docs/roadmap.md)
 - [Verification report and open work](docs/launch-report.md)
+- [Scanner integration verification](docs/scanner-verification.md)
 - [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
 Run the test suite with `python3 -m unittest discover -s tests -v`.

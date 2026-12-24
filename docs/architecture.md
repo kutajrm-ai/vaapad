@@ -22,8 +22,10 @@ The current implementation has two layers:
    The host assistant supplies reasoning, code tools, runtime access and changes.
 2. **Local tools.** The standard-library Python CLI prints briefs, installs private
    project instructions, performs bounded source heuristics and validates reports.
-   It does not call models, execute app code or access hosted systems. Its only
-   subprocess reads the current Git commit with a five-second timeout.
+   It does not call models or execute app code. `scan` only reads the Git commit
+   in a subprocess; opt-in `audit` adds installed scanner subprocesses with fixed
+   arguments, sanitized environments, private snapshots, deadlines, output caps
+   and allowlisted report normalization.
 
 ## Scanner boundaries
 
@@ -40,7 +42,28 @@ findings. Generated/vendor directories and `.vpad` are excluded. Binary files,
 unsupported formats, unreadable files and oversized files are not inspected.
 Symlinks and nonregular files are not followed/read. Read budgets and coverage
 limits appear in reports; skipped symlink directories are excluded from the walk.
-No network requests occur. It does not claim to scan Git history or dependencies.
+No network requests occur in `scan`. `audit` adds the integrations described below.
+
+## Implemented integrations in 0.2
+
+- OSV-Scanner 2.x reads copied lockfiles. No transitive resolution or call-graph
+  analysis runs. Network access for advisory metadata requires `--allow-network`.
+- Gitleaks 8.x checks committed history across local refs and HEAD with built-in
+  rules, full redaction and toolkit-owned configuration. It rejects a nested
+  target directory that would widen scope to its parent repository. Shallow
+  clones produce partial coverage. Uncommitted changes use the separate heuristics.
+- Semgrep 1.x analyzes a config-free source snapshot with eight bundled original
+  rules for Python, JavaScript and TypeScript. It uses the community engine with
+  metrics/version checks off and no remote configuration, credential validation
+  or automatic fixes. Default implicit test exclusions are overridden.
+
+`vpad/process.py` bounds time and captured stdout and discards stderr; POSIX
+process groups and Windows taskkill handle process-tree cancellation. Versions
+are probed separately with at most 15 seconds; Git preflight calls get 5 seconds.
+`vpad/snapshot.py` copies only regular supported files and excludes target scanner
+configuration. Raw output and private snapshots are removed after normalization.
+No application package/install/build scripts are invoked. These controls are not
+an OS network, filesystem or process sandbox. See [detailed limits](scanners.md).
 
 ## Extension design
 
@@ -50,7 +73,7 @@ established tools for secret history, dependency advisories, semantic analysis,
 accessibility and runtime testing. Adapters should run without production
 credentials by default. Do not execute arbitrary commands from target config.
 
-The v0.1 core has no database, auth service, web dashboard, billing service, AI
+The v0.2 core has no database, auth service, web dashboard, billing service, AI
 provider integration, background worker, autonomous pentest engine or automatic
 code patcher. Those capabilities require their own design and verification;
 the mode names do not imply they are built into the CLI.

@@ -2,11 +2,13 @@
 
 import os
 import re
+import shutil
 import stat
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
+from . import __version__
 from .catalog import controls
 
 EXCLUDED = {".git", ".vpad", ".venv", "venv", "node_modules", "vendor", "dist",
@@ -40,7 +42,10 @@ COMPILED = [(rule, re.compile(rule[4], re.IGNORECASE)) for rule in RULES]
 
 def _commit(root):
     try:
-        result = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"],
+        found = shutil.which('git')
+        if not found or root == Path(found).resolve() or root in Path(found).resolve().parents:
+            return None
+        result = subprocess.run([str(Path(found).resolve()), "-C", str(root), "rev-parse", "HEAD"],
                                 capture_output=True, timeout=5, check=False)
         value = result.stdout.decode("ascii", errors="ignore").strip()
         return value if re.fullmatch(r"[0-9a-f]{40,64}", value) else None
@@ -129,7 +134,7 @@ def scan(project, domains=None):
                          "status": "suspected" if c["id"] in hit_controls else "not_checked",
                          "evidence": "", "justification": "", "tests": [],
                          "in_scope": c["domain"] in selected})
-    return {"schema_version": 1, "tool": "VAAPAD 0.1.0", "created_at": datetime.now(timezone.utc).isoformat(),
+    return {"schema_version": 1, "tool": f"VAAPAD {__version__}", "created_at": datetime.now(timezone.utc).isoformat(),
             "project": str(root), "commit": _commit(root), "kind": "local_heuristic_scan",
             "scope": {"domains": sorted(selected), "files_scanned": scanned, "bytes_read": total,
                       "files_considered": considered, "truncated": truncated, "skipped": skipped},

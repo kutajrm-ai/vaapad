@@ -20,6 +20,10 @@ call a model or automatically redesign or patch an application.
    confirmed, suspected, verified, not_applicable or not_checked per control.
    Every confirmed issue needs evidence, impact and a safe reproduction. Record
    uncertainty and actively look for counterevidence before confirming a finding.
+   If installed, use `vpad audit` to collect dependency, Git-history and code
+   scanner leads. Select adapters explicitly and read scanner_runs for failures
+   and partial coverage. Dependency queries require --allow-network and disclose
+   package metadata to advisory services. Keep the standard `vpad scan` offline.
    No finding count, risk score or launch guarantee may be invented.
 4. Execute according to the mode: PO, SM, V, SEC, ARCH, LEGAL and ALL produce
    assessments/documents; they do not change application code. UI UX, FE, BE,

@@ -1,0 +1,79 @@
+{
+  "rules": [
+    {
+      "id": "vpad.python-shell-command",
+      "languages": ["python"],
+      "severity": "ERROR",
+      "message": "Review shell command execution and use argument arrays with shell disabled.",
+      "pattern-either": [
+        {"pattern": "subprocess.run(..., shell=True, ...)"},
+        {"pattern": "subprocess.Popen(..., shell=True, ...)"},
+        {"pattern": "os.system(...)"}
+      ],
+      "metadata": {"control": "SECURITY-08"}
+    },
+    {
+      "id": "vpad.python-dynamic-evaluation",
+      "languages": ["python"],
+      "severity": "ERROR",
+      "message": "Review dynamic evaluation; untrusted input must not become executable code.",
+      "pattern-either": [{"pattern": "eval(...)"}, {"pattern": "exec(...)"}],
+      "metadata": {"control": "SECURITY-08"}
+    },
+    {
+      "id": "vpad.python-unsafe-deserialization",
+      "languages": ["python"],
+      "severity": "ERROR",
+      "message": "Review deserialization provenance; do not deserialize untrusted pickle data.",
+      "pattern-either": [{"pattern": "pickle.loads(...)"}, {"pattern": "pickle.load(...)"}],
+      "metadata": {"control": "SECURITY-08"}
+    },
+    {
+      "id": "vpad.python-sql-formatting",
+      "languages": ["python"],
+      "severity": "ERROR",
+      "message": "Review dynamically constructed SQL and bind untrusted values using driver parameters.",
+      "pattern-either": [
+        {"pattern": "$DB.execute(f\"...\", ...)"},
+        {"pattern": "$DB.execute($SQL + $VALUE, ...)"},
+        {"pattern": "$DB.execute($SQL % $VALUE, ...)"}
+      ],
+      "metadata": {"control": "SECURITY-09"}
+    },
+    {
+      "id": "vpad.python-tls-verification",
+      "languages": ["python"],
+      "severity": "ERROR",
+      "message": "Restore certificate verification and configure trusted CAs correctly.",
+      "pattern-either": [
+        {"pattern": "requests.$METHOD(..., verify=False, ...)"},
+        {"pattern": "httpx.$METHOD(..., verify=False, ...)"}
+      ],
+      "metadata": {"control": "SECURITY-15"}
+    },
+    {
+      "id": "vpad.javascript-dynamic-evaluation",
+      "languages": ["javascript", "typescript"],
+      "severity": "ERROR",
+      "message": "Review dynamic evaluation; untrusted input must not become executable code.",
+      "pattern-either": [{"pattern": "eval(...)"}, {"pattern": "new Function(...)"}],
+      "metadata": {"control": "SECURITY-08"}
+    },
+    {
+      "id": "vpad.javascript-html-sink",
+      "languages": ["javascript", "typescript"],
+      "severity": "WARNING",
+      "message": "Trace untrusted content into HTML sinks and use contextual encoding or sanitization.",
+      "pattern-either": [{"pattern": "$NODE.innerHTML = $VALUE"}, {"pattern": "document.write(...)"}],
+      "metadata": {"control": "SECURITY-10"}
+    },
+    {
+      "id": "vpad.javascript-shell-command",
+      "languages": ["javascript", "typescript"],
+      "severity": "ERROR",
+      "message": "Review shell execution; prefer non-shell argument arrays and validate inputs.",
+      "pattern-either": [{"pattern": "child_process.exec(...)"}, {"pattern": "child_process.execSync(...)"}],
+      "metadata": {"control": "SECURITY-08"}
+    }
+  ]
+}

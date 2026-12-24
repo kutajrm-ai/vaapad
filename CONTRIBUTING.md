@@ -14,7 +14,9 @@ python3 -m pip wheel . --no-deps --wheel-dir dist
 ```
 
 Add meaningful regression tests for detection, redaction, isolation, file handling
-or gate behavior affected by the change. Use synthetic credentials only, assembled
+or gate behavior affected by the change. Adapter changes must also run the opt-in
+live tests documented in `docs/scanners.md`. Tests with external tools are skipped
+by default so normal tests stay offline and dependency-free. Use synthetic credentials only, assembled
 from clearly marked example parts so they cannot be mistaken for active keys.
 
 When editing `vpad/data/controls.json`, preserve stable IDs and regenerate

@@ -78,7 +78,18 @@ vpad scan /path/to/app --domain security --domain database --format json --outpu
 vpad gate new-report.json
 ```
 
-Exit `0` means no leads at the chosen severity for `scan`; `1` means leads or
-incomplete budget coverage; `2` means invalid input/file error. For `gate`, `0`
+For deeper checks with separately installed tools:
+
+```bash
+vpad audit /path/to/app --allow-network --format json --output deep-report.json
+vpad gate deep-report.json
+```
+
+See [scanner setup and privacy](scanners.md). Select local-only adapters using
+`--scanner code --scanner secrets`. The offline `scan` command remains available.
+
+Exit `0` means no leads at the chosen severity for completed scans; `1` means leads or
+source budget coverage limits; `2` means invalid input/file error or an incomplete
+requested integration. For `gate`, `0`
 means the supplied report satisfies the chosen policy, `1` blocks, `2` is invalid.
 Unknown controls still block the default gate after a clean scan.

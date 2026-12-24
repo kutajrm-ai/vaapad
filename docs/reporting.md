@@ -50,7 +50,20 @@ is not `verified`, `fixed` or justified `not_applicable`. All controls must appe
 exactly once. Narrowing scan domains does not remove unknown controls from the
 release gate. The gate cannot independently verify runtime evidence.
 
+Integrated audits add `scope.requested_scanners` and matching `scanner_runs`.
+Each execution identifies its tool/version, status, coverage, lead count,
+network requirement and duration. No raw stdout, stderr, source snippets, author
+details or secret matches are included. Advisory metadata such as package name
+and version can still be sensitive. Integrated audits use schema version 2 so
+older gates reject them instead of silently ignoring execution failures. VAAPAD
+0.2 accepts both legacy local-scan schema 1 and integrated schema 2. Do not
+downgrade an integrated report to schema 1.
+
+The gate rejects missing/duplicate execution records and any requested scanner
+that did not complete. Shallow history, truncated snapshot/output, parse errors,
+missing tools and a lack of supported inputs cannot be hidden as clean results.
+
 `--allow-unchecked` disables the complete-control requirement for triage and
-retains the severity threshold and truncation checks. It must not be presented
+retains the severity threshold, truncation and integration execution checks. It must not be presented
 as release approval. Even a satisfied complete-control gate cannot guarantee
 safety, certification or legal compliance.

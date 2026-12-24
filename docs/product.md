@@ -33,6 +33,9 @@ to see what was checked, what changed and what remains unknown.
 
 ## Non-goals of 0.1
 
+These describe the initial release. Version 0.2 adds installed scanner adapters;
+see [the scanner guide](scanners.md).
+
 No hosted SaaS, automatic AI-provider execution, autonomous patching, production
 database access, exploit engine, legal certification, store submission, monitoring
 service or guarantee of application safety. The host assistant performs the

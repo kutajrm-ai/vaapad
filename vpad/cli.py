@@ -1,4 +1,4 @@
-"""Portable CLI: no credentials, network services or application-code execution."""
+"""Portable CLI with offline heuristics and explicit external scanner adapters."""
 
 import argparse
 import json
@@ -10,6 +10,7 @@ from . import __version__
 from .catalog import asset, brief, controls, mode_name, modes
 from .report import SEVERITY, gate, markdown
 from .scanner import scan
+from .integrations import TOOLS, audit
 
 
 def _write_private(path, text):
@@ -65,6 +66,14 @@ def parser():
     check.add_argument("--format", choices=["json", "markdown"], default="markdown")
     check.add_argument("--output", help="Create a new private report file (no overwrite)")
     check.add_argument("--fail-on", choices=SEVERITY, default="high")
+    deep = sub.add_parser("audit", help="Run installed dependency, Git-history and code scanners")
+    deep.add_argument("project", nargs="?", default=".")
+    deep.add_argument("--scanner", action="append", choices=TOOLS, help="Repeat to select integrations; default: all three")
+    deep.add_argument("--allow-network", action="store_true", help="Allow dependency metadata queries to OSV advisory services")
+    deep.add_argument("--timeout", type=int, default=60, help="Per-tool process deadline in seconds (1–600)")
+    deep.add_argument("--format", choices=["json", "markdown"], default="markdown")
+    deep.add_argument("--output", help="Create a new private report file (no overwrite)")
+    deep.add_argument("--fail-on", choices=SEVERITY, default="high")
     release = sub.add_parser("gate", help="Validate reviewed JSON report; unknown controls block by default")
     release.add_argument("report")
     release.add_argument("--fail-on", choices=SEVERITY, default="high")
@@ -74,7 +83,7 @@ def parser():
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    known = {"list", "init", "prompt", "scan", "gate", "-h", "--help", "--version"}
+    known = {"list", "init", "prompt", "scan", "audit", "gate", "-h", "--help", "--version"}
     # Natural aliases are briefs, including V; only 'scan' executes heuristics.
     if argv and argv[0] not in known:
         argv.insert(0, "prompt")
@@ -99,14 +108,18 @@ def main(argv=None):
             else:
                 print(content, end="")
             return 0
-        if args.action == "scan":
-            report = scan(args.project, args.domain)
+        if args.action in {"scan", "audit"}:
+            report = (scan(args.project, args.domain) if args.action == 'scan' else
+                      audit(args.project, args.scanner, args.allow_network, args.timeout))
             content = json.dumps(report, indent=2) + "\n" if args.format == "json" else markdown(report)
             if args.output:
                 _write_private(args.output, content)
                 print(f"Created {args.output}. {len(report['findings'])} suspected leads; runtime checks remain open.")
             else:
                 print(content, end="")
+            if any(s['status'] != 'completed' for s in report.get('scanner_runs', [])):
+                print("vpad: Requested scanners did not complete; inspect scanner_runs in the report.", file=sys.stderr)
+                return 2
             return int(report['scope']['truncated'] or any(SEVERITY[f['severity']] >= SEVERITY[args.fail_on]
                                                          for f in report['findings']))
         if args.action == "gate":
@@ -120,7 +133,7 @@ def main(argv=None):
             print("Evidence gate satisfied for supplied report. This does not establish security or legal compliance."
                   if not args.allow_unchecked else "Triage threshold satisfied. Unchecked controls were ignored; this is not release approval.")
             return 0
-    except (OSError, ValueError, TypeError, KeyError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, RecursionError) as exc:
         # Do not print exception values, which could contain user data or secrets.
         messages = {FileExistsError: "Output already exists; choose a new path. Nothing was overwritten.",
                     FileNotFoundError: "The requested project or report does not exist.",

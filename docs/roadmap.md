@@ -16,10 +16,17 @@ Use results to refine checks, eliminate false positives and measure whether fixe
 improve task completion, accessibility, security and performance. Record the host
 assistant/model/tool versions; do not assume identical results across assistants.
 
+## Implemented in 0.2
+
+- Opt-in OSV-Scanner dependency advisories, Gitleaks committed-history secrets
+  and Semgrep code analysis, with shared redacted reports and failure-aware gates.
+- Bounded tool processes and private snapshots that bypass target scanner config.
+- Deterministic contract/failure tests and opt-in real-scanner synthetic tests.
+
 ## Planned integrations; not implemented
 
-1. Safe adapters for maintained secret-history, dependency and semantic scanners,
-   preserving redaction and explicitly reporting partial failures.
+1. Broader code rule/language coverage, SBOM support, more dependency formats and
+   scanner compatibility matrices, preserving explicit partial-failure reporting.
 2. Browser-based accessibility, visual, real-device and performance evidence,
    including authenticated critical journeys and assistive technology review.
 3. Read-only database/cloud inventory adapters with least-privilege credentials,
@@ -30,6 +37,6 @@ assistant/model/tool versions; do not assume identical results across assistants
    enforceable cost/time budgets, prompt-injection defenses and an auditable ledger.
 6. Optional dashboard and editor integrations after the core workflow is validated.
 
-There is no automatic vulnerability patcher, external tool runner, autonomous
+There is no automatic vulnerability patcher, arbitrary external command runner, autonomous
 penetration-testing engine, model integration, production connector or SOC in
 this release. Those require separate implementation, threat modeling and tests.

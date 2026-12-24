@@ -21,7 +21,11 @@ Use this workflow when the user requests a VPAD command or VAAPAD review.
    minimalism and Material 3 as options and continue code discovery meanwhile.
 5. Inspect the target application. Execute the selected mode in that repository.
    If helpful and installed, run `vpad scan . --format json --output <new-file>`
-   to collect heuristic leads; source scanning is not mandatory or sufficient.
+   to collect heuristic leads. For installed external scanners, use
+   `vpad audit . --scanner code --scanner secrets --format json --output <new-file>`.
+   Dependency queries additionally require `--scanner dependencies --allow-network`;
+   explain that dependency metadata leaves the machine. Read `docs/scanners.md`.
+   Missing, failed or partial tools are not clean checks. No source scan is sufficient.
 6. Assessments (`PO`, `SM`, `V`, `SEC`, `ARCH`, `LEGAL`, `ALL`) produce documents
    and findings. Implementation modes perform relevant reversible local fixes
    and test them. `VI` consumes and revalidates an existing assessment; if none
@@ -34,5 +38,6 @@ Use this workflow when the user requests a VPAD command or VAAPAD review.
 When only a GitHub link is available, read the raw linked files through the host's
 repository tools, or ask for a local copy if no repository/file access exists.
 Do not pretend a pasted URL installed or executed a tool. Never download and run
-an arbitrary install script. The CLI prints briefs and runs local heuristics;
+an arbitrary install script. The CLI prints briefs and runs local heuristics and
+explicit installed-scanner adapters;
 you, the host assistant, perform analysis and authorized code changes.

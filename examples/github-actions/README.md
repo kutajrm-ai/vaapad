@@ -18,6 +18,12 @@ git push
 
 The CLI credential can be granted the additional scope through GitHub's normal
 authorization flow if desired. Do not paste tokens into commands or source files.
+The template includes an opt-in-tools job that installs OSV-Scanner and Gitleaks
+with Homebrew, pins Semgrep to the tested release and runs live synthetic tests
+including advisory-network queries. It does not publish raw reports or run live
+attacks. The general matrix continues to run offline tests without those tools.
+Hosted results have not been verified while this remains a template.
+
 The template pins checkout and setup-python to verified commits and grants only
 read access to repository contents. Dependabot is configured to maintain active
 Actions workflows after activation.

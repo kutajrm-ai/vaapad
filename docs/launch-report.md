@@ -1,5 +1,8 @@
 # VAAPAD 0.1 implementation and verification report
 
+This is the historical 0.1 report. See [the 0.2 scanner verification](scanner-verification.md)
+for implemented dependency, Git-history and code integrations and current tests.
+
 ## Delivered
 
 An installable local Python toolkit, a portable host-assistant skill, 17 role
