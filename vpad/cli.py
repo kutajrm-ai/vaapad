@@ -82,6 +82,12 @@ def parser():
 
 
 def main(argv=None):
+    # Windows redirected consoles can use a legacy encoding even though report
+    # files and GitHub Actions log ingestion use UTF-8.
+    if sys.platform == 'win32':
+        for stream in (sys.stdout, sys.stderr):
+            if hasattr(stream, 'reconfigure'):
+                stream.reconfigure(encoding='utf-8', errors='replace')
     argv = list(sys.argv[1:] if argv is None else argv)
     known = {"list", "init", "prompt", "scan", "audit", "gate", "-h", "--help", "--version"}
     # Natural aliases are briefs, including V; only 'scan' executes heuristics.

@@ -245,6 +245,15 @@ class GateTests(WorkspaceTest):
 
 
 class CliTests(WorkspaceTest):
+    def test_windows_redirected_output_uses_utf8(self):
+        raw = io.BytesIO()
+        stream = io.TextIOWrapper(raw, encoding='cp1252')
+        with patch('vpad.cli.sys.platform', 'win32'), patch('vpad.cli.sys.stdout', stream):
+            self.assertEqual(main(['list']), 0)
+        stream.flush()
+        self.assertIn('→', raw.getvalue().decode('utf-8'))
+        stream.detach()
+
     def test_init_preserves_application_and_never_overwrites(self):
         original = self.write('AGENTS.md', 'User instructions')
         target = initialize(self.root)

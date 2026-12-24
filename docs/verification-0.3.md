@@ -14,11 +14,13 @@
 
 ## Local verification
 
-**71 tests passed**, including six real-scanner tests. All 32 positive fixtures
+**72 tests passed**, including six real-scanner tests. All 32 positive fixtures
 were detected at their expected paths; all 32 safe fixtures produced no Semgrep
 findings. Tests also cover new input extensions, fixture/control consistency,
 checksum/format rejection, safe archive handling, no-overwrite installation,
 missing/failed CI scanners, high-severity failures and log redaction.
+The first hosted run also exposed a legacy Windows output-encoding problem;
+the CLI now configures UTF-8 redirected output and has a regression test for it.
 
 The verified local toolchain is Python 3.13 on macOS Apple Silicon with Semgrep
 1.190.0, Gitleaks 8.30.1, OSV-Scanner 2.8.1 and actionlint 1.7.12. Both Linux
