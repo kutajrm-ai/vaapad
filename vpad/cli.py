@@ -1,0 +1,134 @@
+"""Portable CLI: no credentials, network services or application-code execution."""
+
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+
+from . import __version__
+from .catalog import asset, brief, controls, mode_name, modes
+from .report import SEVERITY, gate, markdown
+from .scanner import scan
+
+
+def _write_private(path, text):
+    """Exclusive creation: never overwrite a user's artifact or follow a symlink."""
+    requested = Path(path).absolute()
+    # Resolve the caller-selected directory, including macOS /tmp -> /private/tmp.
+    # The final filename still uses O_EXCL, which also rejects existing symlinks.
+    path = requested.parent.resolve() / requested.name
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as handle:
+        handle.write(text)
+
+
+def initialize(project):
+    root = Path(project).resolve(strict=True)
+    if not root.is_dir():
+        raise ValueError("Project must be a directory.")
+    target = root / ".vpad"
+    if target.exists() or target.is_symlink():
+        raise ValueError(".vpad already exists; nothing was overwritten. Review it before replacing it.")
+    target.mkdir(mode=0o700)
+    _write_private(target / "README.md", "# VAAPAD workspace\n\nRead INSTRUCTIONS.md in your AI coding assistant, "
+                   "then use VPAD commands. Exclude this directory from version control.\n")
+    _write_private(target / "INSTRUCTIONS.md", asset("protocol.md") + "\n## Command briefs\n" +
+                   "\n".join(f"- VPAD {mode}: modes/{mode.replace(' ', '-')}.md" for mode in modes()))
+    for mode in modes():
+        _write_private(target / "modes" / f"{mode.replace(' ', '-')}.md", brief(mode))
+    _write_private(target / "checklist.json", json.dumps(controls(), indent=2) + "\n")
+    _write_private(target / ".gitignore", "*\n")
+    _write_private(target / "context.example.json", json.dumps({
+        "legal_entity": None, "contact": None, "operating_countries": [], "customer_countries": [],
+        "product_description": None, "platforms": [], "data_categories": [], "processors": [],
+        "cookies_and_sdks": [], "payments": None, "age_groups": [], "live_testing_scope": None,
+        "design_style": "preserve", "note": "Fill in locally; never add credentials or personal records."}, indent=2) + "\n")
+    return target
+
+
+def parser():
+    p = argparse.ArgumentParser(prog="vpad", description="VAAPAD — local checks and AI production-readiness workflows.")
+    p.add_argument("--version", action="version", version=__version__)
+    sub = p.add_subparsers(dest="action", required=True)
+    sub.add_parser("list", help="List AI workflow commands")
+    init = sub.add_parser("init", help="Create private .vpad instructions in an existing app; never overwrites files")
+    init.add_argument("project", nargs="?", default=".")
+    prompt = sub.add_parser("prompt", help="Print an execution brief for your coding assistant")
+    prompt.add_argument("mode", nargs="+", help="PO, UI UX, V, VI, FE, BE, etc.")
+    prompt.add_argument("--style", choices=["preserve", "apple", "google"], default="preserve")
+    prompt.add_argument("--output", help="Create a new private Markdown file")
+    check = sub.add_parser("scan", help="Read-only source heuristics; never marks an app secure")
+    check.add_argument("project", nargs="?", default=".")
+    check.add_argument("--domain", action="append", help="Limit to a domain; repeat for multiple domains")
+    check.add_argument("--format", choices=["json", "markdown"], default="markdown")
+    check.add_argument("--output", help="Create a new private report file (no overwrite)")
+    check.add_argument("--fail-on", choices=SEVERITY, default="high")
+    release = sub.add_parser("gate", help="Validate reviewed JSON report; unknown controls block by default")
+    release.add_argument("report")
+    release.add_argument("--fail-on", choices=SEVERITY, default="high")
+    release.add_argument("--allow-unchecked", action="store_true", help="Triage only: ignore unreviewed controls; never implies release approval")
+    return p
+
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    known = {"list", "init", "prompt", "scan", "gate", "-h", "--help", "--version"}
+    # Natural aliases are briefs, including V; only 'scan' executes heuristics.
+    if argv and argv[0] not in known:
+        argv.insert(0, "prompt")
+    p = parser()
+    args = p.parse_args(argv)
+    try:
+        if args.action == "list":
+            print("VAAPAD host-assistant workflows (CLI prints instructions; it does not run a model):\n")
+            for key, spec in modes().items():
+                print(f"VPAD {key:7} {spec['title']}")
+            print("\nAliases: UIUX → UI UX; FIBE → BE. Styles: preserve, apple, google.")
+            return 0
+        if args.action == "init":
+            target = initialize(args.project)
+            print(f"Created {target}. Read .vpad/INSTRUCTIONS.md in your coding assistant. No application code changed.")
+            return 0
+        if args.action == "prompt":
+            content = brief(mode_name(" ".join(args.mode)), args.style)
+            if args.output:
+                _write_private(args.output, content)
+                print(f"Created {args.output}.")
+            else:
+                print(content, end="")
+            return 0
+        if args.action == "scan":
+            report = scan(args.project, args.domain)
+            content = json.dumps(report, indent=2) + "\n" if args.format == "json" else markdown(report)
+            if args.output:
+                _write_private(args.output, content)
+                print(f"Created {args.output}. {len(report['findings'])} suspected leads; runtime checks remain open.")
+            else:
+                print(content, end="")
+            return int(report['scope']['truncated'] or any(SEVERITY[f['severity']] >= SEVERITY[args.fail_on]
+                                                         for f in report['findings']))
+        if args.action == "gate":
+            path = Path(args.report)
+            if path.stat().st_size > 10_000_000:
+                raise ValueError("Report exceeds 10 MB limit.")
+            reasons = gate(json.loads(path.read_text(encoding="utf-8")), args.fail_on, not args.allow_unchecked)
+            if reasons:
+                print("BLOCKED\n" + "\n".join("- " + x for x in reasons))
+                return 1
+            print("Evidence gate satisfied for supplied report. This does not establish security or legal compliance."
+                  if not args.allow_unchecked else "Triage threshold satisfied. Unchecked controls were ignored; this is not release approval.")
+            return 0
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        # Do not print exception values, which could contain user data or secrets.
+        messages = {FileExistsError: "Output already exists; choose a new path. Nothing was overwritten.",
+                    FileNotFoundError: "The requested project or report does not exist.",
+                    PermissionError: "Permission denied for the requested file."}
+        safe = messages.get(type(exc))
+        # Only locally authored validation messages can be shown; JSON decode errors may contain data.
+        if safe is None and type(exc) is ValueError:
+            safe = str(exc)
+        print("vpad: " + (safe or "Invalid input or file operation failed; check format and access."), file=sys.stderr)
+        return 2
+    return 0

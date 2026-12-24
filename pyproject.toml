@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vaapad-toolkit"
+version = "0.1.0"
+description = "Evidence-led production readiness workflows for AI coding assistants"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+vpad = "vpad.cli:main"
+vaapad = "vpad.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["vpad*"]
+
+[tool.setuptools.package-data]
+vpad = ["data/*.json", "data/*.md"]

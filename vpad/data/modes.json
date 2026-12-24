@@ -1,0 +1,253 @@
+{
+  "PO": {
+    "title": "Product owner",
+    "intent": "Document and prioritize the actual application.",
+    "domains": [
+      "product",
+      "architecture"
+    ],
+    "deliverables": [
+      "Product requirements document with assumptions and non-goals",
+      "Personas, journeys and feature inventory",
+      "Prioritized backlog with acceptance criteria and release roadmap",
+      "User/admin documentation and decisions log"
+    ]
+  },
+  "SM": {
+    "title": "Scrum master",
+    "intent": "Organize delivery using the Scrum framework.",
+    "domains": [
+      "product",
+      "quality"
+    ],
+    "deliverables": [
+      "Sprint plan with goal, dependencies and capacity assumptions",
+      "Definition of Ready and Definition of Done",
+      "Risk/blocker register and ceremonies",
+      "Release evidence and retrospective actions"
+    ]
+  },
+  "UI UX": {
+    "title": "UI/UX designer",
+    "intent": "Audit and redesign relevant flows using the chosen design direction.",
+    "domains": [
+      "ux",
+      "performance"
+    ],
+    "deliverables": [
+      "Before/after flow assessment and design tokens",
+      "Implemented responsive accessible components",
+      "Loading, error, empty and success states",
+      "Visual, keyboard and assistive technology verification"
+    ]
+  },
+  "FE": {
+    "title": "Frontend engineer",
+    "intent": "Review, secure and optimize the frontend; implement scoped fixes.",
+    "domains": [
+      "ux",
+      "performance",
+      "security",
+      "seo"
+    ],
+    "deliverables": [
+      "Frontend architecture and bundle baseline",
+      "Prioritized fixes and implemented components",
+      "Security, accessibility and responsive regression results"
+    ]
+  },
+  "BE": {
+    "title": "Backend engineer",
+    "intent": "Review, secure and optimize server code; implement scoped fixes.",
+    "domains": [
+      "security",
+      "database",
+      "performance"
+    ],
+    "deliverables": [
+      "API contracts and trust boundaries",
+      "Server validation, permission and integration fixes",
+      "Performance measurements and regression results"
+    ]
+  },
+  "V": {
+    "title": "Vulnerability assessment",
+    "intent": "Perform an evidence-led assessment; do not modify application code.",
+    "domains": [
+      "security",
+      "database",
+      "infrastructure",
+      "mobile",
+      "architecture"
+    ],
+    "deliverables": [
+      "Redacted findings with evidence, severity and counterevidence",
+      "Safe reproductions and recommended patches",
+      "Unknown controls, owners and remediation backlog"
+    ]
+  },
+  "VI": {
+    "title": "Vulnerability implementation",
+    "intent": "Revalidate existing findings, implement reversible local fixes and verify.",
+    "domains": [
+      "security",
+      "database",
+      "infrastructure",
+      "mobile"
+    ],
+    "deliverables": [
+      "Finding-by-finding disposition and fix branch",
+      "Scoped patches and meaningful regression tests",
+      "Migration/rollback plans and remaining risk"
+    ]
+  },
+  "QA": {
+    "title": "Quality engineer",
+    "intent": "Build and run tests for critical journeys and regression risks.",
+    "domains": [
+      "quality",
+      "ux",
+      "security"
+    ],
+    "deliverables": [
+      "Risk-based test matrix",
+      "Executable tests integrated with existing stack",
+      "Actual pass/fail/not-run evidence and remaining coverage"
+    ]
+  },
+  "DB": {
+    "title": "Database engineer",
+    "intent": "Inspect data design and permissions and prepare tested improvements.",
+    "domains": [
+      "database",
+      "security"
+    ],
+    "deliverables": [
+      "Schema and effective permissions assessment",
+      "Measured query optimization and staging migration patches",
+      "Backup, restore and rollback verification plan"
+    ]
+  },
+  "DEVOPS": {
+    "title": "DevOps engineer",
+    "intent": "Review deployment, cost and resilience; implement safe local configuration.",
+    "domains": [
+      "infrastructure",
+      "security",
+      "performance"
+    ],
+    "deliverables": [
+      "Infrastructure and environment inventory",
+      "Measured cost/performance/security recommendations",
+      "Validated configuration and rollout/rollback plan"
+    ]
+  },
+  "SEC": {
+    "title": "Security engineer",
+    "intent": "Review security posture, monitoring and incident readiness.",
+    "domains": [
+      "security",
+      "infrastructure",
+      "architecture"
+    ],
+    "deliverables": [
+      "Threat model and security control assessment",
+      "Incident response, monitoring and alert triage plan",
+      "Prioritized remediation and risk acceptance register"
+    ]
+  },
+  "ARCH": {
+    "title": "Architecture reviewer",
+    "intent": "Map and evaluate the entire application architecture.",
+    "domains": [
+      "architecture",
+      "database",
+      "infrastructure",
+      "security"
+    ],
+    "deliverables": [
+      "System context, component and data-flow diagrams",
+      "Architecture decisions and tradeoffs",
+      "Trust-boundary findings and staged improvement roadmap"
+    ]
+  },
+  "MOBILE": {
+    "title": "Mobile engineer",
+    "intent": "Review and improve mobile security, performance and platform behavior.",
+    "domains": [
+      "mobile",
+      "ux",
+      "performance",
+      "security"
+    ],
+    "deliverables": [
+      "Mobile architecture and permission inventory",
+      "Platform-specific implementation fixes",
+      "Device/accessibility/offline tests and store-readiness gaps"
+    ]
+  },
+  "PERF": {
+    "title": "Performance engineer",
+    "intent": "Measure bottlenecks and implement justified improvements.",
+    "domains": [
+      "performance",
+      "database",
+      "infrastructure"
+    ],
+    "deliverables": [
+      "Repeatable baseline and performance budgets",
+      "Measured fixes without speculative infrastructure",
+      "Before/after results and cost effects"
+    ]
+  },
+  "SEO": {
+    "title": "Search readiness",
+    "intent": "Improve technical SEO, truthful metadata and route discoverability.",
+    "domains": [
+      "seo",
+      "ux",
+      "performance"
+    ],
+    "deliverables": [
+      "Public-route metadata and canonical inventory",
+      "Sitemap/robots/status/link fixes",
+      "Rendered HTML checks and manual account setup steps"
+    ]
+  },
+  "LEGAL": {
+    "title": "Privacy and content review",
+    "intent": "Prepare accurate drafts and identify jurisdiction-specific open questions.",
+    "domains": [
+      "legal",
+      "ux"
+    ],
+    "deliverables": [
+      "Business/jurisdiction and data-processing intake",
+      "Privacy, terms, cookie and refund drafts clearly marked for review",
+      "Asset rights inventory and consent decision record",
+      "Jurisdiction-specific questions for qualified counsel"
+    ]
+  },
+  "ALL": {
+    "title": "Full production readiness assessment",
+    "intent": "Assess all domains and produce a staged plan without changing application code.",
+    "domains": [
+      "security",
+      "database",
+      "ux",
+      "performance",
+      "infrastructure",
+      "legal",
+      "seo",
+      "mobile",
+      "product",
+      "quality",
+      "architecture"
+    ],
+    "deliverables": [
+      "Executive launch-readiness report",
+      "Per-domain evidence and unknown controls",
+      "Prioritized backlog, owners and staged implementation plan"
+    ]
+  }
+}

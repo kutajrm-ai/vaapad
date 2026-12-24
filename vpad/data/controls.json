@@ -1,0 +1,882 @@
+[
+  {
+    "id": "SECURITY-01",
+    "domain": "security",
+    "priority": "high",
+    "title": "Server-only secrets",
+    "verify": "Inspect compiled browser bundles and public env prefixes; server credentials must never ship to clients.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-02",
+    "domain": "security",
+    "priority": "high",
+    "title": "Tenant and record authorization",
+    "verify": "With synthetic users A and B, verify list/read/create/update/delete/export cannot cross ownership boundaries, including nested routes.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-03",
+    "domain": "security",
+    "priority": "high",
+    "title": "Admin and service authorization",
+    "verify": "Call protected routes without a session, with a normal account and with an admin; enforce roles on the server and workload identity for services.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-04",
+    "domain": "security",
+    "priority": "high",
+    "title": "Secure password storage",
+    "verify": "Use a maintained auth provider or established password hashing library with current recommended settings; reject plaintext storage and reversible password encryption.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-05",
+    "domain": "security",
+    "priority": "high",
+    "title": "Secure sessions",
+    "verify": "Check HttpOnly, Secure and appropriate SameSite cookie flags, session rotation, logout revocation, expiry and CSRF defenses; assess native secure storage separately.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-06",
+    "domain": "security",
+    "priority": "high",
+    "title": "Email and password reset lifecycle",
+    "verify": "Check email verification, enumeration resistance, single-use expiring reset links and revocation of affected sessions.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-07",
+    "domain": "security",
+    "priority": "high",
+    "title": "Authentication throttling and bot controls",
+    "verify": "Test distributed IP/account limits on login/reset/signup and expensive routes; verify proxy trust and accessible abuse challenges where justified.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-08",
+    "domain": "security",
+    "priority": "high",
+    "title": "Server input validation",
+    "verify": "Validate schemas, sizes, enum values and authorization-sensitive fields on all writes; reject unknown privileged fields and mass assignment.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-09",
+    "domain": "security",
+    "priority": "high",
+    "title": "Parameterized data access",
+    "verify": "Trace untrusted input into SQL and document queries; bind values and allowlist dynamic identifiers.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-10",
+    "domain": "security",
+    "priority": "high",
+    "title": "Contextual output encoding",
+    "verify": "Escape untrusted output by context and sanitize permitted rich HTML; verify stored and reflected content without executing destructive payloads.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-11",
+    "domain": "security",
+    "priority": "high",
+    "title": "CSRF defenses",
+    "verify": "Test state changes using a missing/invalid session-bound token or untrusted origin; SameSite alone is insufficient.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-12",
+    "domain": "security",
+    "priority": "high",
+    "title": "Upload constraints",
+    "verify": "Enforce proxy and server byte limits, content type from bytes, decoding limits, randomized names, authorization and non-executable storage outside the web root.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-13",
+    "domain": "security",
+    "priority": "high",
+    "title": "Server-authoritative prices and payments",
+    "verify": "Calculate product/discount/tax totals on the server; validate payment state, currency, amount, order ownership and idempotency.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-14",
+    "domain": "security",
+    "priority": "high",
+    "title": "Signed webhooks",
+    "verify": "Verify raw-body signatures with maintained provider libraries, timestamp tolerance and replay resistance before processing.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-15",
+    "domain": "security",
+    "priority": "high",
+    "title": "TLS and HTTPS",
+    "verify": "Verify full HTTPS including assets and API, trusted proxy scheme handling, redirects and appropriate HSTS after deployment validation.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-16",
+    "domain": "security",
+    "priority": "high",
+    "title": "CORS allowlist",
+    "verify": "Test allowed and hostile origins plus credentialed preflights; avoid wildcard or reflected-origin trust.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-17",
+    "domain": "security",
+    "priority": "high",
+    "title": "Security headers",
+    "verify": "Validate CSP with nonces/hashes where needed, nosniff, frame protection, referrer and permissions policies without breaking integrations.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-18",
+    "domain": "security",
+    "priority": "high",
+    "title": "Production error handling",
+    "verify": "Ensure debug/reload/test flags are off in deployed configuration and public errors reveal no stack, query or secret.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-19",
+    "domain": "security",
+    "priority": "high",
+    "title": "Sensitive logging",
+    "verify": "Check logs, traces and analytics for tokens/passwords/PII; redact centrally, restrict access and set retention.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-20",
+    "domain": "security",
+    "priority": "high",
+    "title": "Secret and configuration exposure",
+    "verify": "Check web roots, source maps, backups, directory indexes and .env handling; ensure server deny rules and no publicly exposed secret files.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-21",
+    "domain": "security",
+    "priority": "high",
+    "title": "Repository secret history",
+    "verify": "Use a maintained secret scanner on working tree and history with redaction; rotate confirmed compromised credentials before considering history cleanup.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-22",
+    "domain": "security",
+    "priority": "high",
+    "title": "Least privilege responses",
+    "verify": "Select necessary fields only; ensure endpoints do not return password hashes, internal roles, private tokens or other users' data.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-23",
+    "domain": "security",
+    "priority": "high",
+    "title": "Dependency supply chain",
+    "verify": "Audit locked dependencies and CI actions, review provenance and licenses, remove unused packages and test supported upgrades.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-24",
+    "domain": "security",
+    "priority": "high",
+    "title": "API abuse and resource budgets",
+    "verify": "Bound pagination, body sizes, query complexity, retries, recursion, concurrency, tokens and external spend; implement enforceable circuit breakers.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-25",
+    "domain": "security",
+    "priority": "high",
+    "title": "SSRF and outbound access",
+    "verify": "Validate URL schemes and destinations, redirects and resolved addresses; block metadata/private networks where untrusted remote fetches exist.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-26",
+    "domain": "security",
+    "priority": "high",
+    "title": "External API timeouts",
+    "verify": "Set connect/read/overall deadlines, cancellation and bounded idempotent retries with backoff.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-27",
+    "domain": "security",
+    "priority": "high",
+    "title": "Security event monitoring",
+    "verify": "Record redacted auth failures, admin actions, access anomalies and field tampering; group incidents, rate limit alerts and test escalation.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SECURITY-28",
+    "domain": "security",
+    "priority": "high",
+    "title": "Encryption and key lifecycle",
+    "verify": "Use established TLS/storage encryption, managed keys and least privilege; verify backup protection and rotation procedures without cryptanalytic work.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "DATABASE-01",
+    "domain": "database",
+    "priority": "high",
+    "title": "Row-level security and storage policies",
+    "verify": "Inspect effective roles, RLS, policies and grants; test anonymous, A, B and server roles for every operation including insert/update WITH CHECK and storage objects.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "DATABASE-02",
+    "domain": "database",
+    "priority": "high",
+    "title": "Privileged database credentials",
+    "verify": "Keep service-role and migration credentials server-side; validate least-privilege app roles and role/column escalation barriers.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "DATABASE-03",
+    "domain": "database",
+    "priority": "high",
+    "title": "Query plans and indexes",
+    "verify": "Measure representative slow queries with safe plans; fix N+1 behavior and index actual filter/join/order paths with write-cost awareness.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "DATABASE-04",
+    "domain": "database",
+    "priority": "high",
+    "title": "Pagination and projection",
+    "verify": "Bound result size and cursor complexity; paginate large lists with stable ordering and select only required columns.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "DATABASE-05",
+    "domain": "database",
+    "priority": "high",
+    "title": "Connection pooling and placement",
+    "verify": "Check pool limits, transaction semantics and connection budget; compare database and application regions using measured latency.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "DATABASE-06",
+    "domain": "database",
+    "priority": "high",
+    "title": "Data integrity",
+    "verify": "Review keys, constraints, uniqueness, transactions, concurrency, retention and deletion behavior with synthetic data.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "DATABASE-07",
+    "domain": "database",
+    "priority": "high",
+    "title": "Migration safety",
+    "verify": "Prepare expand/contract migrations, backup and rollback; test against staging without locking or dropping production data.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "DATABASE-08",
+    "domain": "database",
+    "priority": "high",
+    "title": "Backup and restore",
+    "verify": "Verify encrypted backups, isolation, retention, point-in-time recovery where needed and an observed restore drill.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "DATABASE-09",
+    "domain": "database",
+    "priority": "high",
+    "title": "Audit access and schema drift",
+    "verify": "Track privileged schema and sensitive record access without storing record contents; compare intended permissions to deployed state.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "UX-01",
+    "domain": "ux",
+    "priority": "medium",
+    "title": "Semantic layout and hierarchy",
+    "verify": "Use landmarks, logical headings and meaningful reading order; reduce competing alignment lines and emphasize the primary user goal.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "UX-02",
+    "domain": "ux",
+    "priority": "medium",
+    "title": "Keyboard and focus",
+    "verify": "Complete all flows using keyboard only; preserve visible focus, skip links, logical tab order and correct dialog focus restoration.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "UX-03",
+    "domain": "ux",
+    "priority": "medium",
+    "title": "Text and non-text contrast",
+    "verify": "Measure WCAG 2.2 AA text contrast 4.5:1 or 3:1 for large text and applicable UI contrast 3:1 across every state.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "UX-04",
+    "domain": "ux",
+    "priority": "medium",
+    "title": "Accessible names and alternatives",
+    "verify": "Give controls accurate names, meaningful images useful alt text and decorative images empty alt; verify in the accessibility tree.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "UX-05",
+    "domain": "ux",
+    "priority": "medium",
+    "title": "Accessible forms and recovery",
+    "verify": "Use associated labels, instructions, autocomplete, inline errors and announcements; retain safe input and allow password managers/paste.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "UX-06",
+    "domain": "ux",
+    "priority": "medium",
+    "title": "Responsive layout and zoom",
+    "verify": "Check 320 CSS-pixel reflow, zoom, orientation, long/localized text, dynamic viewport and safe-area behavior without accidental horizontal scrolling.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "UX-07",
+    "domain": "ux",
+    "priority": "medium",
+    "title": "Loading empty and error states",
+    "verify": "Provide stable skeletons with aria-busy, useful empty/error states, retries and announcements; reserve media space to prevent layout shifts.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "UX-08",
+    "domain": "ux",
+    "priority": "medium",
+    "title": "Motion and sensory cues",
+    "verify": "Honor reduced motion; measure animation on target devices, avoid flashes, communicate urgency in words and never rely on color alone.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "UX-09",
+    "domain": "ux",
+    "priority": "medium",
+    "title": "Touch and pointer usability",
+    "verify": "Meet applicable WCAG target size requirements including exceptions; use generous platform-appropriate touch targets and test adjacent actions.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "UX-10",
+    "domain": "ux",
+    "priority": "medium",
+    "title": "Consistent components and tokens",
+    "verify": "Use the app's spacing/type/color system, coherent states and responsive buttons; do not hide overflow or truncate critical actions just to stop wrapping.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "UX-11",
+    "domain": "ux",
+    "priority": "medium",
+    "title": "Assistive technology testing",
+    "verify": "Manually test screen reader flows, dialogs, live regions, authentication, zoom and high contrast; automated scans cannot establish full conformance.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "UX-12",
+    "domain": "ux",
+    "priority": "medium",
+    "title": "Interaction design",
+    "verify": "Use familiar patterns, proximity, progressive disclosure and recognition over recall; test task completion rather than treating usability laws as guarantees.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "UX-13",
+    "domain": "ux",
+    "priority": "medium",
+    "title": "Honest content and claims",
+    "verify": "Remove fabricated testimonials, fake urgency and unsupported performance/legal/security claims; retain evidence for published assertions.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "UX-14",
+    "domain": "ux",
+    "priority": "medium",
+    "title": "Media and typography",
+    "verify": "Use licensed, readable fonts with appropriate fallbacks, few weights, tabular/slashed numerals where useful and readable small text.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "UX-15",
+    "domain": "ux",
+    "priority": "medium",
+    "title": "Clear actions and feedback",
+    "verify": "Give each page a clear primary goal, meaningful link text and success feedback; optimistic updates need rollback and error handling.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "PERFORMANCE-01",
+    "domain": "performance",
+    "priority": "medium",
+    "title": "Baseline and real user measurement",
+    "verify": "Capture lab and field LCP, INP and CLS with device/network/environment; target p75 LCP <=2.5s, INP <=200ms, CLS <=0.1 where applicable.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "PERFORMANCE-02",
+    "domain": "performance",
+    "priority": "medium",
+    "title": "Modern appropriately sized images",
+    "verify": "Prefer AVIF/WebP with compatible fallback where suitable, responsive sizes and dimensions; preserve vectors/transparency and assess quality.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "PERFORMANCE-03",
+    "domain": "performance",
+    "priority": "medium",
+    "title": "Image loading priority",
+    "verify": "Lazy load below-fold media; prioritize the actual LCP image and do not lazy load it.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "PERFORMANCE-04",
+    "domain": "performance",
+    "priority": "medium",
+    "title": "Compression and browser caching",
+    "verify": "Verify Brotli/gzip and immutable fingerprinted assets; never publicly cache personalized or authenticated responses.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "PERFORMANCE-05",
+    "domain": "performance",
+    "priority": "medium",
+    "title": "CDN and bandwidth limits",
+    "verify": "Use appropriate edge caching, hotlink/abuse controls, request/egress budgets and enforceable spend limits supported by the host.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "PERFORMANCE-06",
+    "domain": "performance",
+    "priority": "medium",
+    "title": "Rendering and JavaScript budgets",
+    "verify": "Use SSR/SSG where appropriate, per-page splitting and defer third-party scripts; measure bundle size and hydration costs.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "PERFORMANCE-07",
+    "domain": "performance",
+    "priority": "medium",
+    "title": "Background jobs",
+    "verify": "Move measured slow work into durable queues with idempotency, retry limits, dead letters and status; do not use fire-and-forget promises.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "PERFORMANCE-08",
+    "domain": "performance",
+    "priority": "medium",
+    "title": "Data cache safety",
+    "verify": "Cache measured hot reads with bounded TTL/invalidation and tenant-scoped keys; assess whether Redis is warranted and prevent stale permission leaks.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "PERFORMANCE-09",
+    "domain": "performance",
+    "priority": "medium",
+    "title": "Concurrency and streaming",
+    "verify": "Parallelize independent bounded requests; stream AI responses when supported with disconnect cancellation, backpressure and output limits.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "PERFORMANCE-10",
+    "domain": "performance",
+    "priority": "medium",
+    "title": "List and render performance",
+    "verify": "Paginate or virtualize long lists accessibly; profile and remove costly rerenders instead of speculative memoization.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "PERFORMANCE-11",
+    "domain": "performance",
+    "priority": "medium",
+    "title": "Fonts and connections",
+    "verify": "Self-host fonts only when licensed and beneficial; subset weights, choose font-display and test layout stability.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "PERFORMANCE-12",
+    "domain": "performance",
+    "priority": "medium",
+    "title": "Slow device and load testing",
+    "verify": "Test realistic slow phones/networks and bounded staging load; record budgets, saturation and degradation without attacking production.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "INFRASTRUCTURE-01",
+    "domain": "infrastructure",
+    "priority": "medium",
+    "title": "Production configuration",
+    "verify": "Validate required environment variables without logging values; disable debug/test identities and unsafe defaults using deployment-specific checks.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "INFRASTRUCTURE-02",
+    "domain": "infrastructure",
+    "priority": "medium",
+    "title": "Least privilege infrastructure",
+    "verify": "Review IAM, network ingress/egress, database exposure, storage permissions and workload identity; separate environments.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "INFRASTRUCTURE-03",
+    "domain": "infrastructure",
+    "priority": "medium",
+    "title": "Deployment pipeline",
+    "verify": "Use reproducible locked builds, protected releases, scoped CI permissions and staged rollout/rollback with health checks.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "INFRASTRUCTURE-04",
+    "domain": "infrastructure",
+    "priority": "medium",
+    "title": "Observability and incident response",
+    "verify": "Use appropriate tracing such as OpenTelemetry, redacted logs and actionable grouped alerts; document owners and rehearse incident response.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "INFRASTRUCTURE-05",
+    "domain": "infrastructure",
+    "priority": "medium",
+    "title": "Capacity and failure limits",
+    "verify": "Set request/job deadlines, concurrency quotas, resource limits and circuit breakers; alerts alone do not stop spend or runaway work.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "INFRASTRUCTURE-06",
+    "domain": "infrastructure",
+    "priority": "medium",
+    "title": "Scaling and locality",
+    "verify": "Measure before adding instances/load balancers; test shared sessions/rate limits/queues, health checks and database region latency.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "INFRASTRUCTURE-07",
+    "domain": "infrastructure",
+    "priority": "medium",
+    "title": "Static hosting controls",
+    "verify": "Disable directory listing, protect dotfiles/backups, validate headers, TLS, compression and cache policy at the actual edge.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "INFRASTRUCTURE-08",
+    "domain": "infrastructure",
+    "priority": "medium",
+    "title": "Disaster recovery",
+    "verify": "Document RPO/RTO, restore verification and rollback; test with staging data and track the observed result.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "LEGAL-01",
+    "domain": "legal",
+    "priority": "medium",
+    "title": "Business and jurisdiction intake",
+    "verify": "Record legal entity, address/contact, operating and customer countries, industry, age groups, processors and data flows; mark unknowns before assessing applicable law.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "LEGAL-02",
+    "domain": "legal",
+    "priority": "medium",
+    "title": "Privacy notice",
+    "verify": "Draft accurate purpose, lawful basis, categories, sharing, retention, rights, transfers and contact details from actual processing; obtain qualified review for the relevant jurisdictions.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "LEGAL-03",
+    "domain": "legal",
+    "priority": "medium",
+    "title": "Terms and company details",
+    "verify": "Draft accurate service rules, entity/contact, billing, governing law and dispute terms appropriate to jurisdiction; do not invent clauses or publish unreviewed promises.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "LEGAL-04",
+    "domain": "legal",
+    "priority": "medium",
+    "title": "Cookie inventory and consent",
+    "verify": "Inventory cookies, storage and SDKs by purpose; research current local rules, exemptions and consent requirements; where required block nonessential tracking until granular choice and allow withdrawal.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "LEGAL-05",
+    "domain": "legal",
+    "priority": "medium",
+    "title": "Refunds cancellations and subscriptions",
+    "verify": "Document actual payment/refund/cancellation/renewal behavior and applicable consumer rights; verify UI, backend and policy agree.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "LEGAL-06",
+    "domain": "legal",
+    "priority": "medium",
+    "title": "Forms and marketing permission",
+    "verify": "Provide contextual privacy information and identify lawful basis; separate optional email/SMS marketing consent, record version/time/source and honor unsubscribe; do not require blanket consent on every form.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "LEGAL-07",
+    "domain": "legal",
+    "priority": "medium",
+    "title": "Content and image rights",
+    "verify": "Inventory asset provenance, license, attribution, releases and allowed use including fonts/icons/AI media; mark unknown rights open and never infer a license from an image URL.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "LEGAL-08",
+    "domain": "legal",
+    "priority": "medium",
+    "title": "Accessibility obligations",
+    "verify": "Map applicable jurisdictions and product scope using current authoritative sources; track technical testing separately from any legal compliance conclusion.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "LEGAL-09",
+    "domain": "legal",
+    "priority": "medium",
+    "title": "Data subject and account lifecycle",
+    "verify": "Verify export, correction, deletion, retention and support process; disclose lawful exceptions and dependencies.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "LEGAL-10",
+    "domain": "legal",
+    "priority": "medium",
+    "title": "Children and regulated data",
+    "verify": "Identify age and sensitive/financial/health processing requirements; require domain-specific qualified review where applicable.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "LEGAL-11",
+    "domain": "legal",
+    "priority": "medium",
+    "title": "Branding and intellectual property",
+    "verify": "Review product name and marks before commercial release; VAAPAD is independently developed and has no Star Wars, Lucasfilm, Disney, Apple or Google endorsement.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SEO-01",
+    "domain": "seo",
+    "priority": "medium",
+    "title": "Page metadata and sharing",
+    "verify": "Give each indexable public route a descriptive unique title, useful description, canonical URL and licensed social preview asset.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SEO-02",
+    "domain": "seo",
+    "priority": "medium",
+    "title": "Crawlability and rendered content",
+    "verify": "Expose meaningful text and real links in renderable HTML; verify mobile parity, route status codes and no accidental production noindex.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SEO-03",
+    "domain": "seo",
+    "priority": "medium",
+    "title": "Sitemap and robots",
+    "verify": "Generate accurate public canonical sitemap and robots rules; exclude private paths from the sitemap and do not treat robots.txt as access control.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SEO-04",
+    "domain": "seo",
+    "priority": "medium",
+    "title": "Errors redirects and broken links",
+    "verify": "Serve real 404s with useful recovery, validate internal links and redirect chains and preserve canonical URLs.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SEO-05",
+    "domain": "seo",
+    "priority": "medium",
+    "title": "Structured data and accuracy",
+    "verify": "Use truthful applicable schema matching visible content; validate it and fact-check AI content without fabricating ratings/reviews.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SEO-06",
+    "domain": "seo",
+    "priority": "medium",
+    "title": "Search and business ownership",
+    "verify": "Provide manual steps for domain verification in Search Console and sitemap submission; business profiles only for eligible real businesses.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "SEO-07",
+    "domain": "seo",
+    "priority": "medium",
+    "title": "Privacy-aware analytics",
+    "verify": "Identify a justified measurement need and lawful configuration before adding analytics; verify consent behavior and data minimization.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "MOBILE-01",
+    "domain": "mobile",
+    "priority": "medium",
+    "title": "Native credential storage",
+    "verify": "Review Keychain/Keystore usage, backup behavior, deep links and session expiration without embedding server secrets in the app.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "MOBILE-02",
+    "domain": "mobile",
+    "priority": "medium",
+    "title": "Permissions and deep links",
+    "verify": "Request minimal permissions in context, validate app/universal links and sanitize untrusted intent data.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "MOBILE-03",
+    "domain": "mobile",
+    "priority": "medium",
+    "title": "Platform privacy and store readiness",
+    "verify": "Check current store rules, privacy disclosures, SDK declarations, account deletion and purchase restoration when relevant; no store approval guarantee.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "MOBILE-04",
+    "domain": "mobile",
+    "priority": "medium",
+    "title": "Mobile network and offline behavior",
+    "verify": "Test poor connectivity, retry/cancel, offline/conflict recovery and background lifecycle without duplicate writes.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "MOBILE-05",
+    "domain": "mobile",
+    "priority": "medium",
+    "title": "Native accessibility",
+    "verify": "Test VoiceOver/TalkBack, dynamic type, keyboard/switch navigation, touch targets and orientation on representative devices.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "PRODUCT-01",
+    "domain": "product",
+    "priority": "medium",
+    "title": "Product discovery and evidence",
+    "verify": "Document users, jobs, goals, existing features, assumptions and evidence; label inferred requirements.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "PRODUCT-02",
+    "domain": "product",
+    "priority": "medium",
+    "title": "Requirements and acceptance criteria",
+    "verify": "Create scope, non-goals, user stories and observable Given/When/Then acceptance criteria with security, accessibility and privacy requirements.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "PRODUCT-03",
+    "domain": "product",
+    "priority": "medium",
+    "title": "Roadmap and backlog",
+    "verify": "Prioritize measurable outcomes, risks and dependencies; give stories owners, estimates as assumptions and release milestones.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "PRODUCT-04",
+    "domain": "product",
+    "priority": "medium",
+    "title": "Documentation and architecture map",
+    "verify": "Produce route/feature/data/integration maps, setup, user/admin docs, support runbook and architecture decisions from the actual app.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "PRODUCT-05",
+    "domain": "product",
+    "priority": "medium",
+    "title": "Scrum working agreements",
+    "verify": "Define Definition of Ready/Done, sprint goal, review/retro cadence, blockers and capacity with explicit team assumptions; do not fabricate velocity.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "PRODUCT-06",
+    "domain": "product",
+    "priority": "medium",
+    "title": "Risk and release management",
+    "verify": "Track threat/business/privacy risks, mitigations and owners; gate release on evidence and unresolved blockers rather than a single score.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "QUALITY-01",
+    "domain": "quality",
+    "priority": "medium",
+    "title": "Risk-based test plan",
+    "verify": "Map critical user journeys and acceptance criteria to unit/integration/end-to-end tests, browser/device coverage and test data ownership.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "QUALITY-02",
+    "domain": "quality",
+    "priority": "medium",
+    "title": "Authorization regression tests",
+    "verify": "Use anonymous plus two synthetic users and an admin; exercise API and database policies directly for all sensitive operations.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "QUALITY-03",
+    "domain": "quality",
+    "priority": "medium",
+    "title": "Payment and integration tests",
+    "verify": "Test tampered prices, invalid webhook signatures, duplicate/reordered events, failure/cancellation and expired sessions in sandbox.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "QUALITY-04",
+    "domain": "quality",
+    "priority": "medium",
+    "title": "Accessibility and visual tests",
+    "verify": "Combine semantic automation, viewport screenshots and manual keyboard/assistive technology tests; record tooling limitations.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "QUALITY-05",
+    "domain": "quality",
+    "priority": "medium",
+    "title": "Resilience and rollback tests",
+    "verify": "Test timeouts, outages, resource limits, queue failures, restore and migration rollback with bounded staging experiments.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "QUALITY-06",
+    "domain": "quality",
+    "priority": "medium",
+    "title": "Release evidence",
+    "verify": "Record exact commands, versions, scope, commit, expected and actual results; preserve failures and mark unexecuted checks not_checked.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "ARCHITECTURE-01",
+    "domain": "architecture",
+    "priority": "medium",
+    "title": "System and trust boundaries",
+    "verify": "Map components, identities, sensitive data flows and deployment topology; identify attack surfaces and high-value paths.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "ARCHITECTURE-02",
+    "domain": "architecture",
+    "priority": "medium",
+    "title": "Threat modeling",
+    "verify": "Evaluate authorization, data exposure, abuse, supply chain and availability threats and document mitigations and residual risk.",
+    "automation": "manual_or_host_assistant"
+  },
+  {
+    "id": "ARCHITECTURE-03",
+    "domain": "architecture",
+    "priority": "medium",
+    "title": "Architecture fitness",
+    "verify": "Assess modularity, maintainability, integration contracts, single points of failure, tenant isolation and operational complexity against product needs.",
+    "automation": "manual_or_host_assistant"
+  }
+]

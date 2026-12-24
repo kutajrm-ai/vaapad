@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.vpad/
+.DS_Store
+coverage.xml
+.coverage
