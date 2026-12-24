@@ -7,17 +7,20 @@ same ref cancel superseded runs.
 
 ## Test matrix
 
-Linux, macOS and Windows run the offline suite on Python 3.10 and 3.13, check
+Linux, macOS 15 Intel and Windows run the offline suite on Python 3.10 and 3.13, check
 generated documentation, build/install the wheel and smoke-test the CLI. External
 scanner tests are skipped in this dependency-free matrix. OS-specific tests retain
-their documented skips.
+their documented skips. The earlier `macos-latest` jobs remained queued without
+starting; the supported `macos-15-intel` image pins the OS/architecture while
+retaining both Python checks. macOS 26/arm64 hosted coverage is not claimed.
 
 ## Scanner job
 
 An Ubuntu 24.04 job installs Gitleaks 8.30.1 and OSV-Scanner 2.8.1 from official
-release assets using pinned SHA-256 checksums. It installs Semgrep 1.190.0 and pip
-26.3.1 into a separate Python environment, then runs all tests with real scanners
-and synthetic dependency metadata queries enabled.
+release assets using pinned SHA-256 checksums. It builds the reviewed Semgrep
+1.190.0 wheel with repaired MCP/wcmatch requirements, installs it and pip 26.3.1
+into a separate Python environment, verifies SDK imports and `pip check`, then
+runs all tests with real scanners and synthetic dependency metadata queries enabled.
 
 After testing, `scripts/ci_scan.py` scans:
 
@@ -42,21 +45,19 @@ fixes or publish vulnerability reports. It does not print source snippets, secre
 values or finding locations. Dependency advisory IDs are logged so blockers can
 be investigated. Fork contributions remain subject to GitHub's approval policy.
 
-## Current upstream blocker
+## Dependency repair
 
-The latest published Semgrep 1.190.0 pins MCP SDK 1.29.0. The installed-tooling
-dependency scan reports **GHSA-qx49-fqc8-xw99** (high), among other advisories;
-reported fixed MCP versions include 1.30.0 and 2.2.0. See the
+The published Semgrep 1.190.0 pins MCP SDK 1.29.0. The previous tooling inventory
+reported **GHSA-qx49-fqc8-xw99** (high), among other advisories. See the
 [upstream pin update request](https://github.com/semgrep/semgrep/issues/11992) and
 [the advisory](https://osv.dev/vulnerability/GHSA-qx49-fqc8-xw99).
 
-VPAD only invokes local Semgrep scans and does not run its MCP server or OAuth
-client. That scope difference is useful context, not an automatic risk waiver.
-The workflow deliberately reports the dependency finding and fails its security
-job until a compatible patched tool release is selected or an explicitly reviewed
-policy is introduced. Do not force-install incompatible dependencies or hide the
-finding merely to make a check green. Pip was updated to remove advisories in the
-previous tooling environment. Medium advisories also remain visible.
+Version 0.3.1 uses a checksum-verified packaging repair to declare MCP 1.30.0 and
+wcmatch 13.0.2, preserving the upstream engine, code, license and advisory identity.
+The installed environment passes dependency consistency, SDK import, scanner
+compatibility and advisory checks. See [the repair and maintenance contract](dependency-repair.md).
+No advisory suppression or severity-policy change is applied. The live regression
+test confirms that reintroducing MCP 1.29.0 still fails the check.
 
 Results should be read from the repository's Actions tab. A failed vulnerability
 scan can be a correctly functioning check; it is distinct from a failed test.

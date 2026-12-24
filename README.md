@@ -6,7 +6,7 @@ Give your coding assistant a shared playbook for product documentation, design,
 engineering, testing, security, databases and deployment. Use short commands such
 as **VPAD PO**, **VPAD UI UX**, **VPAD V** and **VPAD VI** in the assistant.
 
-VAAPAD 0.3 is a working command-line tool plus portable AI workflows, with **17
+VAAPAD 0.3.1 is a working command-line tool plus portable AI workflows, with **17
 modes and 110 starting controls**. The Python core has no runtime dependencies,
 telemetry, model calls or API-key requirement. Optional deep scans use separately
 installed tools. It is not an autonomous hosted agent: your
@@ -118,7 +118,8 @@ budget was reached. No-match results never verify a security control.
 See [installation, privacy, coverage and scanner tests](docs/scanners.md).
 The [rule coverage matrix](docs/rule-coverage.md) lists every language and framework
 pattern. [CI tests and scans](docs/ci.md) run automatically and surface incomplete
-checks and dependency findings, including the current upstream scanner-tooling blocker.
+checks and dependency findings. CI uses a [reviewed Semgrep dependency repair](docs/dependency-repair.md)
+to resolve the upstream MCP/wcmatch pins while keeping advisory checks enforced.
 
 ## Evidence and release gates
 
@@ -165,6 +166,7 @@ does not approve a release. A clean heuristic scan leaves all 110 controls open.
 - [Verification report and open work](docs/launch-report.md)
 - [Scanner integration verification](docs/scanner-verification.md)
 - [Version 0.3 verification](docs/verification-0.3.md)
+- [Dependency repair and CI verification](docs/verification-0.3.1.md)
 - [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
 Run the test suite with `python3 -m unittest discover -s tests -v`.

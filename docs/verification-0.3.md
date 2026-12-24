@@ -1,5 +1,9 @@
 # VAAPAD 0.3 verification
 
+This records the initial 0.3 work. Version 0.3.1 resolves its scanner dependency
+blocker using the [reviewed dependency repair](dependency-repair.md); the original
+findings below remain historical evidence.
+
 ## Implemented
 
 - 32 bundled rules with positive and safe fixtures across Python, JavaScript,

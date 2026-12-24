@@ -29,6 +29,10 @@ Version 0.3 expands the code catalog to 32 rules across 12 languages, adds paire
 fixtures and automatic tests/scans. See `rule-coverage.md` and `ci.md` for actual
 scope and the upstream scanner-tooling dependency blocker.
 
+Version 0.3.1 resolves that blocker with a reviewed dependency-repaired Semgrep
+wheel, full inventory scanning and compatibility/advisory regressions. See
+`dependency-repair.md` for the maintenance and upstream replacement plan.
+
 1. Broader code rule/language coverage, SBOM support, more dependency formats and
    scanner compatibility matrices, preserving explicit partial-failure reporting.
 2. Browser-based accessibility, visual, real-device and performance evidence,

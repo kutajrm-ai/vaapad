@@ -18,7 +18,9 @@ On macOS, for example:
 brew install osv-scanner gitleaks
 python3 -m venv /absolute/path/outside-your-app/vpad-scanners
 source /absolute/path/outside-your-app/vpad-scanners/bin/activate
-python3 -m pip install semgrep
+python3 scripts/build_semgrep_wheel.py /absolute/path/to/new-wheels
+python3 -m pip install /absolute/path/to/new-wheels/*.whl
+python3 scripts/verify_semgrep_toolchain.py
 ```
 
 Make the tools available on `PATH`. Auto-discovered executables whose resolved
@@ -44,7 +46,9 @@ The local heuristic scan and bounded input-copy phase run before scanner executi
 These are not whole-command wall-clock deadlines. Scanners run sequentially.
 
 Compatibility was exercised with **OSV-Scanner 2.8.1**, **Gitleaks 8.30.1** and
-**Semgrep 1.190.0**. Major versions are checked, but flags/schema can differ within
+**Semgrep 1.190.0**, including the VAAPAD `1vpad1` dependency-repaired build with
+MCP 1.30.0 and wcmatch 13.0.2. See [the repair contract](dependency-repair.md).
+Major versions are checked, but flags/schema can differ within
 a major series. Unsupported output or invocation failures remain incomplete;
 there is no silent compatibility fallback.
 
