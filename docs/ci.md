@@ -13,6 +13,10 @@ scanner tests are skipped in this dependency-free matrix. OS-specific tests reta
 their documented skips. The earlier `macos-latest` jobs remained queued without
 starting; the supported `macos-15-intel` image pins the OS/architecture while
 retaining both Python checks. macOS 26/arm64 hosted coverage is not claimed.
+Linux and Windows use parallel matrix jobs. macOS runs the identical validation
+for both Python versions sequentially on one host, avoiding a second queued
+macOS runner allocation. Each phase asserts the interpreter version, runs the
+full offline suite, verifies generated docs, builds/installs and smoke-tests the CLI.
 
 ## Scanner job
 

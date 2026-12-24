@@ -26,7 +26,9 @@ and wcmatch 13.0.2 replace the vulnerable pins. See
 The previous hosted `macos-latest` checks never started; they did not produce
 failing test results. The matrix now uses supported `macos-15-intel`, retaining
 Python 3.10 and 3.13. This changes the pinned test environment rather than removing
-or skipping the macOS jobs. Local macOS arm64 Python 3.13 verification also passes.
+or skipping macOS tests. Both versions execute sequentially on one macOS host
+to avoid a second runner allocation; neither interpreter's checks are omitted.
+Local macOS arm64 Python 3.13 verification also passes.
 
 The GitHub Actions run for the fixing commit is the authoritative hosted matrix
 record. No advisory allowlist, package exclusion, severity downgrade or
