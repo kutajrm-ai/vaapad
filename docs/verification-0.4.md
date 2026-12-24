@@ -26,10 +26,10 @@ changes and runtime tests are performed by the assistant in the user's app.
 
 | Check | Result |
 | --- | --- |
-| Offline suite | 137 tests, 129 passed, 8 opt-in live tests skipped |
-| Full suite with real scanners/network fixtures | 137 passed, 0 skipped |
+| Offline suite | 138 tests, 130 passed, 8 opt-in live tests skipped |
+| Full suite with real scanners/network fixtures | 138 passed, 0 skipped |
 | Each role | Separate preparation and completion-contract tests for all 16 |
-| Shared failure tests | Drafts, stale references, altered source, incomplete scans, missing intake, unsafe paths, file budgets and ALL child failures rejected |
+| Shared failure tests | Drafts, stale references, altered source, incomplete scans, missing intake, unsafe paths, malformed HTML, file budgets and ALL child failures rejected |
 | Coverage of new runtime modules | Python standard-library trace line coverage: agents 98%, completion 83%, project 95%, storage 100%, webchecks 97% |
 | Generated checklist/rule documentation | Both consistency checks passed |
 | Wheel | Built/installed 0.4.0; role JSON and new modules present; no tests/private runs packaged |
@@ -52,6 +52,11 @@ runs these role tests on Linux, Windows and macOS, with Python 3.10 and 3.13, an
 runs the real scanners in its Linux security job. Consult the
 [Actions results](https://github.com/kutajrm-ai/vaapad/actions) for hosted outcomes;
 local results alone do not establish hosted acceptance.
+
+The first hosted Windows run exposed a root-relative imported-path validation
+gap. The validator now uses platform-independent POSIX report paths, rejecting
+absolute, parent-traversal, drive and backslash paths consistently. HTML checks
+also normalize valueless attributes and treat invalid form methods as GET.
 
 ## Still open
 

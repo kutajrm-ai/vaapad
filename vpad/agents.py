@@ -4,7 +4,7 @@ import json
 import re
 import uuid
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from . import __version__
 from .catalog import asset, brief, controls, mode_name, modes
@@ -104,7 +104,7 @@ def _import_assessment(path, inventory):
             raise ValueError('Imported finding path is not a safe relative location.')
         if type(finding.get('line', 1)) is not int or finding.get('line', 1) < 1:
             raise ValueError('Imported finding line must be a positive integer.')
-        relative = Path(location)
+        relative = PurePosixPath(location)
         if relative.is_absolute() or '..' in relative.parts or not relative.parts:
             raise ValueError('Imported finding path escapes the project.')
         selected.append({'id': f'IMPORTED-{index + 1}', 'rule': 'IMPORTED-ASSESSMENT',

@@ -139,6 +139,16 @@ class AgentTests(unittest.TestCase):
         self.assertIn('HTML-URL-PARSE', {f['rule'] for f in broken_url})
         self.assertEqual(len(broken_url), len({f['id'] for f in broken_url}))
 
+    def test_malformed_html_attributes_do_not_abort_analysis(self):
+        text = '<html lang><meta name content><form method><input type="password" aria-label><img alt></form>'
+        rules = {f['rule'] for f in inspect_pages({'index.html': text}, [])}
+        self.assertIn('HTML-LANG', rules)
+        self.assertIn('HTML-LABEL', rules)
+        self.assertIn('HTML-PASSWORD-GET', rules)
+        self.assertNotIn('HTML-ALT', rules)
+        invalid_method = '<form method="unknown"><input type="password"></form>'
+        self.assertIn('HTML-PASSWORD-GET', {f['rule'] for f in inspect_pages({'x.html': invalid_method}, [])})
+
     def test_static_analysis_budget_cannot_silently_pass(self):
         (self.root / 'index.html').write_text('<img>' * 1100)
         for mode in ('UI UX', 'V'):

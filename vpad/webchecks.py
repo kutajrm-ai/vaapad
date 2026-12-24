@@ -26,7 +26,7 @@ class Page(HTMLParser):
                             'evidence': 'Static HTML location; inspect source and rendered behavior.'})
 
     def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
+        attrs = {key: value or '' for key, value in attrs}
         if attrs.get('id'):
             if attrs['id'] in self.ids:
                 self.issue('HTML-DUPLICATE-ID', 'ux', 'Duplicate HTML identifier')
@@ -42,7 +42,8 @@ class Page(HTMLParser):
             if attrs.get('for'):
                 self.labels.add(attrs['for'])
         if tag == 'form':
-            self.forms.append(attrs.get('method', 'get').lower())
+            method = (attrs.get('method') or 'get').lower()
+            self.forms.append(method if method in {'post', 'dialog'} else 'get')
         if tag in {'input', 'select', 'textarea'} and attrs.get('type', '').lower() not in {'hidden', 'submit', 'button', 'reset', 'image'}:
             named = bool(attrs.get('aria-label', '').strip() or attrs.get('aria-labelledby', '').strip() or self.in_label)
             self.inputs.append((attrs.get('id'), named, self.getpos()[0]))
