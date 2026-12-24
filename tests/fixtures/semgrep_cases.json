@@ -1,0 +1,194 @@
+[
+  {
+    "rule": "vpad.python-shell-command",
+    "filename": "shell.py",
+    "unsafe": "import subprocess\nsubprocess.run(command, shell=True)\n",
+    "safe": "import subprocess\nsubprocess.run([\"echo\", value], shell=False)\n"
+  },
+  {
+    "rule": "vpad.python-dynamic-evaluation",
+    "filename": "eval.py",
+    "unsafe": "eval(value)\n",
+    "safe": "value = \"eval(user)\"\n"
+  },
+  {
+    "rule": "vpad.python-unsafe-deserialization",
+    "filename": "pickle.py",
+    "unsafe": "import pickle\npickle.loads(value)\n",
+    "safe": "import json\njson.loads(value)\n"
+  },
+  {
+    "rule": "vpad.python-sql-formatting",
+    "filename": "sql.py",
+    "unsafe": "database.execute(f\"SELECT * FROM rows WHERE id={value}\")\n",
+    "safe": "database.execute(\"SELECT * FROM rows WHERE id=?\", [value])\n"
+  },
+  {
+    "rule": "vpad.python-tls-verification",
+    "filename": "tls.py",
+    "unsafe": "import requests\nrequests.get(url, verify=False)\n",
+    "safe": "import requests\nrequests.get(url, verify=True)\n"
+  },
+  {
+    "rule": "vpad.javascript-dynamic-evaluation",
+    "filename": "eval.ts",
+    "unsafe": "eval(value);\n",
+    "safe": "const text = \"eval(value)\";\n"
+  },
+  {
+    "rule": "vpad.javascript-html-sink",
+    "filename": "html.ts",
+    "unsafe": "node.innerHTML = value;\n",
+    "safe": "node.textContent = value;\n"
+  },
+  {
+    "rule": "vpad.javascript-shell-command",
+    "filename": "shell.ts",
+    "unsafe": "import * as child_process from \"child_process\";\nchild_process.exec(command);\n",
+    "safe": "import * as child_process from \"child_process\";\nchild_process.execFile(\"echo\", [value]);\n"
+  },
+  {
+    "rule": "vpad.django-csrf-exemption",
+    "filename": "django.py",
+    "unsafe": "from django.views.decorators.csrf import csrf_exempt\n@csrf_exempt\ndef update(request):\n    return response\n",
+    "safe": "def update(request):\n    return response\n"
+  },
+  {
+    "rule": "vpad.flask-debug-server",
+    "filename": "flask.py",
+    "unsafe": "app.run(debug=True)\n",
+    "safe": "app.run(debug=False)\n"
+  },
+  {
+    "rule": "vpad.fastapi-credentialed-wildcard-cors",
+    "filename": "fastapi.py",
+    "unsafe": "from starlette.middleware.cors import CORSMiddleware\napp.add_middleware(CORSMiddleware, allow_origins=[\"*\"], allow_credentials=True)\n",
+    "safe": "from starlette.middleware.cors import CORSMiddleware\napp.add_middleware(CORSMiddleware, allow_origins=[\"https://example.invalid\"], allow_credentials=True)\n"
+  },
+  {
+    "rule": "vpad.express-untrusted-redirect",
+    "filename": "express.ts",
+    "unsafe": "response.redirect(request.query.next);\n",
+    "safe": "response.redirect(\"/account\");\n"
+  },
+  {
+    "rule": "vpad.react-raw-html",
+    "filename": "react.tsx",
+    "unsafe": "const page = <div dangerouslySetInnerHTML={{__html: content}} />;\n",
+    "safe": "const page = <div>{content}</div>;\n"
+  },
+  {
+    "rule": "vpad.angular-sanitizer-bypass",
+    "filename": "angular.ts",
+    "unsafe": "sanitizer.bypassSecurityTrustHtml(content);\n",
+    "safe": "sanitizer.sanitize(context, content);\n"
+  },
+  {
+    "rule": "vpad.go-shell-command",
+    "filename": "shell.go",
+    "unsafe": "package app\nimport \"os/exec\"\nfunc run(value string) { exec.Command(\"sh\", \"-c\", value) }\n",
+    "safe": "package app\nimport \"os/exec\"\nfunc run(value string) { exec.Command(\"echo\", value) }\n"
+  },
+  {
+    "rule": "vpad.go-tls-verification",
+    "filename": "tls.go",
+    "unsafe": "package app\nimport \"crypto/tls\"\nfunc config() { _ = tls.Config{InsecureSkipVerify: true} }\n",
+    "safe": "package app\nimport \"crypto/tls\"\nfunc config() { _ = tls.Config{InsecureSkipVerify: false} }\n"
+  },
+  {
+    "rule": "vpad.go-sql-concatenation",
+    "filename": "sql.go",
+    "unsafe": "package app\nfunc query(value string) { db.Query(\"SELECT * FROM users WHERE name=\" + value) }\n",
+    "safe": "package app\nfunc query(value string) { db.Query(\"SELECT * FROM users WHERE name=?\", value) }\n"
+  },
+  {
+    "rule": "vpad.java-jdbc-sql-concatenation",
+    "filename": "Jdbc.java",
+    "unsafe": "class Jdbc { void query(String value) { statement.executeQuery(\"SELECT * FROM users WHERE name=\" + value); } }\n",
+    "safe": "class Jdbc { void query(String value) { statement.executeQuery(\"SELECT * FROM users\"); } }\n"
+  },
+  {
+    "rule": "vpad.spring-csrf-disabled",
+    "filename": "Security.java",
+    "unsafe": "class Security { void configure() { http.csrf().disable(); } }\n",
+    "safe": "class Security { void configure() { http.csrf(); } }\n"
+  },
+  {
+    "rule": "vpad.csharp-sql-concatenation",
+    "filename": "Query.cs",
+    "unsafe": "using System.Data.SqlClient;\nclass Query { void Run(string value) { var command = new SqlCommand(\"SELECT * FROM users WHERE name=\" + value); } }\n",
+    "safe": "using System.Data.SqlClient;\nclass Query { void Run(string value) { var command = new SqlCommand(\"SELECT * FROM users WHERE name=@name\"); command.Parameters.AddWithValue(\"@name\", value); } }\n"
+  },
+  {
+    "rule": "vpad.aspnet-wildcard-cors",
+    "filename": "Cors.cs",
+    "unsafe": "class Cors { void Configure() { policy.AllowAnyOrigin(); } }\n",
+    "safe": "class Cors { void Configure() { policy.WithOrigins(\"https://example.invalid\"); } }\n"
+  },
+  {
+    "rule": "vpad.php-dynamic-evaluation",
+    "filename": "eval.php",
+    "unsafe": "<?php eval($value);\n",
+    "safe": "<?php $text = \"eval(value)\";\n"
+  },
+  {
+    "rule": "vpad.laravel-sql-concatenation",
+    "filename": "laravel.php",
+    "unsafe": "<?php\nuse Illuminate\\Support\\Facades\\DB;\nDB::select(\"SELECT * FROM users WHERE name=\" . $value);\n",
+    "safe": "<?php\nuse Illuminate\\Support\\Facades\\DB;\nDB::select(\"SELECT * FROM users WHERE name=?\", [$value]);\n"
+  },
+  {
+    "rule": "vpad.rails-sql-concatenation",
+    "filename": "query.rb",
+    "unsafe": "User.where(\"name=\" + value)\n",
+    "safe": "User.where(\"name = ?\", value)\n"
+  },
+  {
+    "rule": "vpad.rails-csrf-disabled",
+    "filename": "controller.rb",
+    "unsafe": "class UsersController < ApplicationController\n  skip_before_action :verify_authenticity_token\nend\n",
+    "safe": "class UsersController < ApplicationController\n  protect_from_forgery with: :exception\nend\n"
+  },
+  {
+    "rule": "vpad.kotlin-runtime-execution",
+    "filename": "Command.kt",
+    "unsafe": "fun run(value: String) { Runtime.getRuntime().exec(value) }\n",
+    "safe": "fun run(value: String) { println(value) }\n"
+  },
+  {
+    "rule": "vpad.android-webview-file-access",
+    "filename": "Web.kt",
+    "unsafe": "fun configure() { settings.setAllowUniversalAccessFromFileURLs(true) }\n",
+    "safe": "fun configure() { settings.setAllowUniversalAccessFromFileURLs(false) }\n"
+  },
+  {
+    "rule": "vpad.swift-webkit-html",
+    "filename": "Web.swift",
+    "unsafe": "func display(html: String) { webView.loadHTMLString(html, baseURL: nil) }\n",
+    "safe": "func display(text: String) { label.text = text }\n"
+  },
+  {
+    "rule": "vpad.rust-shell-command",
+    "filename": "command.rs",
+    "unsafe": "use std::process::Command;\nfn run(value: &str) { Command::new(\"sh\").arg(\"-c\").arg(value); }\n",
+    "safe": "use std::process::Command;\nfn run(value: &str) { Command::new(\"echo\").arg(value); }\n"
+  },
+  {
+    "rule": "vpad.diesel-formatted-sql",
+    "filename": "query.rs",
+    "unsafe": "fn run(value: &str) { diesel::sql_query(format!(\"SELECT * FROM users WHERE name={}\", value)); }\n",
+    "safe": "fn run(value: &str) { diesel::sql_query(\"SELECT * FROM users WHERE name=?\").bind(value); }\n"
+  },
+  {
+    "rule": "vpad.dart-certificate-bypass",
+    "filename": "tls.dart",
+    "unsafe": "void configure() { client.badCertificateCallback = (cert, host, port) => true; }\n",
+    "safe": "void configure() { client.badCertificateCallback = (cert, host, port) => false; }\n"
+  },
+  {
+    "rule": "vpad.flutter-webview-javascript",
+    "filename": "web.dart",
+    "unsafe": "void configure() { controller.setJavaScriptMode(JavaScriptMode.unrestricted); }\n",
+    "safe": "void configure() { controller.setJavaScriptMode(JavaScriptMode.disabled); }\n"
+  }
+]

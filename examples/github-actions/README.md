@@ -1,10 +1,9 @@
-# Activate hosted CI
+# Reuse the VAAPAD workflow
 
-`ci.yml` is a tested-command template for the repository's Python test/build
-matrix. It is stored here because the GitHub CLI token used to publish the initial
-repository lacks the `workflow` scope. No hosted CI results are claimed.
+`ci.yml` mirrors `.github/workflows/ci.yml`: a Python test/build matrix and an
+Ubuntu live-scanner/security job. See [CI scope, results and blockers](../../docs/ci.md).
 
-To activate it, use GitHub's authenticated web editor to create
+To reuse it in another toolkit checkout, use GitHub's authenticated web editor to create
 `.github/workflows/ci.yml` with the contents of this template and commit it to
 `main`, or use a Git credential authorized for workflow changes:
 
@@ -18,11 +17,9 @@ git push
 
 The CLI credential can be granted the additional scope through GitHub's normal
 authorization flow if desired. Do not paste tokens into commands or source files.
-The template includes an opt-in-tools job that installs OSV-Scanner and Gitleaks
-with Homebrew, pins Semgrep to the tested release and runs live synthetic tests
-including advisory-network queries. It does not publish raw reports or run live
-attacks. The general matrix continues to run offline tests without those tools.
-Hosted results have not been verified while this remains a template.
+The scanner job installs checksum-pinned native tools, pins the Semgrep release,
+runs real synthetic tests and scans code, history and installed Python dependencies.
+It does not suppress scanner/tooling advisories or publish raw finding reports.
 
 The template pins checkout and setup-python to verified commits and grants only
 read access to repository contents. Dependabot is configured to maintain active

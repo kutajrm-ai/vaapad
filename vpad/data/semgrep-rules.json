@@ -2,78 +2,597 @@
   "rules": [
     {
       "id": "vpad.python-shell-command",
-      "languages": ["python"],
+      "languages": [
+        "python"
+      ],
       "severity": "ERROR",
       "message": "Review shell command execution and use argument arrays with shell disabled.",
       "pattern-either": [
-        {"pattern": "subprocess.run(..., shell=True, ...)"},
-        {"pattern": "subprocess.Popen(..., shell=True, ...)"},
-        {"pattern": "os.system(...)"}
+        {
+          "pattern": "subprocess.run(..., shell=True, ...)"
+        },
+        {
+          "pattern": "subprocess.Popen(..., shell=True, ...)"
+        },
+        {
+          "pattern": "os.system(...)"
+        }
       ],
-      "metadata": {"control": "SECURITY-08"}
+      "metadata": {
+        "control": "SECURITY-08"
+      }
     },
     {
       "id": "vpad.python-dynamic-evaluation",
-      "languages": ["python"],
+      "languages": [
+        "python"
+      ],
       "severity": "ERROR",
       "message": "Review dynamic evaluation; untrusted input must not become executable code.",
-      "pattern-either": [{"pattern": "eval(...)"}, {"pattern": "exec(...)"}],
-      "metadata": {"control": "SECURITY-08"}
+      "pattern-either": [
+        {
+          "pattern": "eval(...)"
+        },
+        {
+          "pattern": "exec(...)"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-08"
+      }
     },
     {
       "id": "vpad.python-unsafe-deserialization",
-      "languages": ["python"],
+      "languages": [
+        "python"
+      ],
       "severity": "ERROR",
       "message": "Review deserialization provenance; do not deserialize untrusted pickle data.",
-      "pattern-either": [{"pattern": "pickle.loads(...)"}, {"pattern": "pickle.load(...)"}],
-      "metadata": {"control": "SECURITY-08"}
+      "pattern-either": [
+        {
+          "pattern": "pickle.loads(...)"
+        },
+        {
+          "pattern": "pickle.load(...)"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-08"
+      }
     },
     {
       "id": "vpad.python-sql-formatting",
-      "languages": ["python"],
+      "languages": [
+        "python"
+      ],
       "severity": "ERROR",
       "message": "Review dynamically constructed SQL and bind untrusted values using driver parameters.",
       "pattern-either": [
-        {"pattern": "$DB.execute(f\"...\", ...)"},
-        {"pattern": "$DB.execute($SQL + $VALUE, ...)"},
-        {"pattern": "$DB.execute($SQL % $VALUE, ...)"}
+        {
+          "pattern": "$DB.execute(f\"...\", ...)"
+        },
+        {
+          "pattern": "$DB.execute($SQL + $VALUE, ...)"
+        },
+        {
+          "pattern": "$DB.execute($SQL % $VALUE, ...)"
+        }
       ],
-      "metadata": {"control": "SECURITY-09"}
+      "metadata": {
+        "control": "SECURITY-09"
+      }
     },
     {
       "id": "vpad.python-tls-verification",
-      "languages": ["python"],
+      "languages": [
+        "python"
+      ],
       "severity": "ERROR",
       "message": "Restore certificate verification and configure trusted CAs correctly.",
       "pattern-either": [
-        {"pattern": "requests.$METHOD(..., verify=False, ...)"},
-        {"pattern": "httpx.$METHOD(..., verify=False, ...)"}
+        {
+          "pattern": "requests.$METHOD(..., verify=False, ...)"
+        },
+        {
+          "pattern": "httpx.$METHOD(..., verify=False, ...)"
+        }
       ],
-      "metadata": {"control": "SECURITY-15"}
+      "metadata": {
+        "control": "SECURITY-15"
+      }
     },
     {
       "id": "vpad.javascript-dynamic-evaluation",
-      "languages": ["javascript", "typescript"],
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
       "severity": "ERROR",
       "message": "Review dynamic evaluation; untrusted input must not become executable code.",
-      "pattern-either": [{"pattern": "eval(...)"}, {"pattern": "new Function(...)"}],
-      "metadata": {"control": "SECURITY-08"}
+      "pattern-either": [
+        {
+          "pattern": "eval(...)"
+        },
+        {
+          "pattern": "new Function(...)"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-08"
+      }
     },
     {
       "id": "vpad.javascript-html-sink",
-      "languages": ["javascript", "typescript"],
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
       "severity": "WARNING",
       "message": "Trace untrusted content into HTML sinks and use contextual encoding or sanitization.",
-      "pattern-either": [{"pattern": "$NODE.innerHTML = $VALUE"}, {"pattern": "document.write(...)"}],
-      "metadata": {"control": "SECURITY-10"}
+      "pattern-either": [
+        {
+          "pattern": "$NODE.innerHTML = $VALUE"
+        },
+        {
+          "pattern": "document.write(...)"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-10"
+      }
     },
     {
       "id": "vpad.javascript-shell-command",
-      "languages": ["javascript", "typescript"],
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
       "severity": "ERROR",
       "message": "Review shell execution; prefer non-shell argument arrays and validate inputs.",
-      "pattern-either": [{"pattern": "child_process.exec(...)"}, {"pattern": "child_process.execSync(...)"}],
-      "metadata": {"control": "SECURITY-08"}
+      "pattern-either": [
+        {
+          "pattern": "child_process.exec(...)"
+        },
+        {
+          "pattern": "child_process.execSync(...)"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-08"
+      }
+    },
+    {
+      "id": "vpad.django-csrf-exemption",
+      "languages": [
+        "python"
+      ],
+      "severity": "WARNING",
+      "message": "Review CSRF exemptions; cookie-authenticated state changes need CSRF protection.",
+      "pattern-either": [
+        {
+          "pattern": "@csrf_exempt\ndef $F(...):\n    ..."
+        },
+        {
+          "pattern": "@django.views.decorators.csrf.csrf_exempt\ndef $F(...):\n    ..."
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-11",
+        "framework": "Django"
+      }
+    },
+    {
+      "id": "vpad.flask-debug-server",
+      "languages": [
+        "python"
+      ],
+      "severity": "ERROR",
+      "message": "Disable the Flask development debugger in production and verify deployed configuration.",
+      "pattern-either": [
+        {
+          "pattern": "$APP.run(..., debug=True, ...)"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-18",
+        "framework": "Flask"
+      }
+    },
+    {
+      "id": "vpad.fastapi-credentialed-wildcard-cors",
+      "languages": [
+        "python"
+      ],
+      "severity": "WARNING",
+      "message": "Review credentialed wildcard CORS and allow only intended origins; test browser and preflight behavior.",
+      "pattern-either": [
+        {
+          "pattern": "$APP.add_middleware(CORSMiddleware, ..., allow_origins=[\"*\"], ..., allow_credentials=True, ...)"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-16",
+        "framework": "FastAPI/Starlette"
+      }
+    },
+    {
+      "id": "vpad.express-untrusted-redirect",
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "severity": "ERROR",
+      "message": "Validate redirect destinations against allowed local paths or trusted origins.",
+      "pattern-either": [
+        {
+          "pattern": "$RES.redirect($REQ.query.$KEY)"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-08",
+        "framework": "Express"
+      }
+    },
+    {
+      "id": "vpad.react-raw-html",
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "severity": "WARNING",
+      "message": "Review raw React HTML provenance and use a maintained sanitizer for permitted untrusted rich content.",
+      "pattern-either": [
+        {
+          "pattern": "<$TAG ... dangerouslySetInnerHTML={$HTML} ... />"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-10",
+        "framework": "React"
+      }
+    },
+    {
+      "id": "vpad.angular-sanitizer-bypass",
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "severity": "WARNING",
+      "message": "Review Angular sanitizer bypasses; bypassing trust checks must not authorize untrusted content.",
+      "pattern-either": [
+        {
+          "pattern": "$S.bypassSecurityTrustHtml(...)"
+        },
+        {
+          "pattern": "$S.bypassSecurityTrustResourceUrl(...)"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-10",
+        "framework": "Angular"
+      }
+    },
+    {
+      "id": "vpad.go-shell-command",
+      "languages": [
+        "go"
+      ],
+      "severity": "ERROR",
+      "message": "Avoid passing untrusted command strings to an operating-system shell; prefer fixed executables and argument arrays.",
+      "pattern-either": [
+        {
+          "pattern": "exec.Command(\"sh\", \"-c\", ...)"
+        },
+        {
+          "pattern": "exec.Command(\"bash\", \"-c\", ...)"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-08"
+      }
+    },
+    {
+      "id": "vpad.go-tls-verification",
+      "languages": [
+        "go"
+      ],
+      "severity": "ERROR",
+      "message": "Restore TLS certificate verification and configure the correct trusted CAs.",
+      "pattern-either": [
+        {
+          "pattern": "tls.Config{..., InsecureSkipVerify: true, ...}"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-15"
+      }
+    },
+    {
+      "id": "vpad.go-sql-concatenation",
+      "languages": [
+        "go"
+      ],
+      "severity": "ERROR",
+      "message": "Bind SQL values with driver parameters rather than constructing SQL from input.",
+      "pattern-either": [
+        {
+          "pattern": "$DB.Query($SQL + $VALUE, ...)"
+        },
+        {
+          "pattern": "$DB.Exec($SQL + $VALUE, ...)"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-09"
+      }
+    },
+    {
+      "id": "vpad.java-jdbc-sql-concatenation",
+      "languages": [
+        "java"
+      ],
+      "severity": "ERROR",
+      "message": "Use prepared statements and bind values; do not concatenate untrusted SQL.",
+      "pattern-either": [
+        {
+          "pattern": "$STMT.executeQuery($SQL + $VALUE)"
+        },
+        {
+          "pattern": "$STMT.executeUpdate($SQL + $VALUE)"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-09",
+        "framework": "JDBC"
+      }
+    },
+    {
+      "id": "vpad.spring-csrf-disabled",
+      "languages": [
+        "java"
+      ],
+      "severity": "WARNING",
+      "message": "Review disabled Spring CSRF protection; stateless bearer-only APIs differ from cookie-authenticated browser flows.",
+      "pattern-either": [
+        {
+          "pattern": "$HTTP.csrf().disable()"
+        },
+        {
+          "pattern": "$HTTP.csrf($C -> $C.disable())"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-11",
+        "framework": "Spring Security"
+      }
+    },
+    {
+      "id": "vpad.csharp-sql-concatenation",
+      "languages": [
+        "csharp"
+      ],
+      "severity": "ERROR",
+      "message": "Use SQL parameters instead of concatenating untrusted values into a command.",
+      "pattern-either": [
+        {
+          "pattern": "new SqlCommand($SQL + $VALUE, ...)"
+        },
+        {
+          "pattern": "new System.Data.SqlClient.SqlCommand($SQL + $VALUE, ...)"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-09"
+      }
+    },
+    {
+      "id": "vpad.aspnet-wildcard-cors",
+      "languages": [
+        "csharp"
+      ],
+      "severity": "WARNING",
+      "message": "Review broad ASP.NET CORS policies and allow only the origins intended for this API.",
+      "pattern-either": [
+        {
+          "pattern": "$POLICY.AllowAnyOrigin()"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-16",
+        "framework": "ASP.NET Core"
+      }
+    },
+    {
+      "id": "vpad.php-dynamic-evaluation",
+      "languages": [
+        "php"
+      ],
+      "severity": "ERROR",
+      "message": "Do not evaluate untrusted PHP code; replace dynamic execution with validated data operations.",
+      "pattern-either": [
+        {
+          "pattern": "eval(...)"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-08"
+      }
+    },
+    {
+      "id": "vpad.laravel-sql-concatenation",
+      "languages": [
+        "php"
+      ],
+      "severity": "ERROR",
+      "message": "Use Laravel query bindings rather than concatenated SQL strings.",
+      "pattern-either": [
+        {
+          "pattern": "DB::select($SQL . $VALUE, ...)"
+        },
+        {
+          "pattern": "DB::statement($SQL . $VALUE, ...)"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-09",
+        "framework": "Laravel"
+      }
+    },
+    {
+      "id": "vpad.rails-sql-concatenation",
+      "languages": [
+        "ruby"
+      ],
+      "severity": "ERROR",
+      "message": "Use ActiveRecord parameter bindings instead of building SQL with input.",
+      "pattern-either": [
+        {
+          "pattern": "$MODEL.where($SQL + $VALUE)"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-09",
+        "framework": "Rails"
+      }
+    },
+    {
+      "id": "vpad.rails-csrf-disabled",
+      "languages": [
+        "ruby"
+      ],
+      "severity": "WARNING",
+      "message": "Review skipped Rails CSRF checks; browser cookie sessions need CSRF protection.",
+      "pattern-either": [
+        {
+          "pattern": "skip_before_action :verify_authenticity_token"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-11",
+        "framework": "Rails"
+      }
+    },
+    {
+      "id": "vpad.kotlin-runtime-execution",
+      "languages": [
+        "kotlin"
+      ],
+      "severity": "ERROR",
+      "message": "Review process execution and prevent untrusted input from selecting commands or shell programs.",
+      "pattern-either": [
+        {
+          "pattern": "Runtime.getRuntime().exec(...)"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-08"
+      }
+    },
+    {
+      "id": "vpad.android-webview-file-access",
+      "languages": [
+        "kotlin"
+      ],
+      "severity": "ERROR",
+      "message": "Disable universal file-URL access in WebViews and restrict content origins and navigation.",
+      "pattern-either": [
+        {
+          "pattern": "$SETTINGS.setAllowUniversalAccessFromFileURLs(true)"
+        },
+        {
+          "pattern": "$SETTINGS.allowUniversalAccessFromFileURLs = true"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-10",
+        "framework": "Android WebView"
+      }
+    },
+    {
+      "id": "vpad.swift-webkit-html",
+      "languages": [
+        "swift"
+      ],
+      "severity": "WARNING",
+      "message": "Review HTML provenance and restrict WebView navigation and bridges; do not load untrusted active HTML.",
+      "pattern-either": [
+        {
+          "pattern": "$WEBVIEW.loadHTMLString($HTML, baseURL: $URL)"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-10",
+        "framework": "WebKit"
+      }
+    },
+    {
+      "id": "vpad.rust-shell-command",
+      "languages": [
+        "rust"
+      ],
+      "severity": "ERROR",
+      "message": "Avoid passing untrusted strings to a shell; use fixed executables and argument arrays.",
+      "pattern-either": [
+        {
+          "pattern": "Command::new(\"sh\").arg(\"-c\").arg($CMD)"
+        },
+        {
+          "pattern": "Command::new(\"bash\").arg(\"-c\").arg($CMD)"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-08"
+      }
+    },
+    {
+      "id": "vpad.diesel-formatted-sql",
+      "languages": [
+        "rust"
+      ],
+      "severity": "ERROR",
+      "message": "Use Diesel query bindings rather than formatted raw SQL.",
+      "pattern-either": [
+        {
+          "pattern": "diesel::sql_query(format!(...))"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-09",
+        "framework": "Diesel"
+      }
+    },
+    {
+      "id": "vpad.dart-certificate-bypass",
+      "languages": [
+        "dart"
+      ],
+      "severity": "ERROR",
+      "message": "Do not accept all certificates; use platform trust verification and configured trusted certificates.",
+      "pattern-either": [
+        {
+          "pattern": "$CLIENT.badCertificateCallback = ($CERT, $HOST, $PORT) => true"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-15"
+      }
+    },
+    {
+      "id": "vpad.flutter-webview-javascript",
+      "languages": [
+        "dart"
+      ],
+      "severity": "WARNING",
+      "message": "Review unrestricted WebView JavaScript; load trusted origins and minimize bridges and navigation permissions.",
+      "pattern-either": [
+        {
+          "pattern": "$CONTROLLER.setJavaScriptMode(JavaScriptMode.unrestricted)"
+        }
+      ],
+      "metadata": {
+        "control": "SECURITY-10",
+        "framework": "Flutter WebView"
+      }
     }
   ]
 }

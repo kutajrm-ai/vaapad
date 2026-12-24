@@ -52,8 +52,8 @@ No network requests occur in `scan`. `audit` adds the integrations described bel
   rules, full redaction and toolkit-owned configuration. It rejects a nested
   target directory that would widen scope to its parent repository. Shallow
   clones produce partial coverage. Uncommitted changes use the separate heuristics.
-- Semgrep 1.x analyzes a config-free source snapshot with eight bundled original
-  rules for Python, JavaScript and TypeScript. It uses the community engine with
+- Semgrep 1.x analyzes a config-free source snapshot with 32 original rules across
+  12 languages and selected frameworks. It uses the community engine with
   metrics/version checks off and no remote configuration, credential validation
   or automatic fixes. Default implicit test exclusions are overridden.
 
@@ -73,7 +73,7 @@ established tools for secret history, dependency advisories, semantic analysis,
 accessibility and runtime testing. Adapters should run without production
 credentials by default. Do not execute arbitrary commands from target config.
 
-The v0.2 core has no database, auth service, web dashboard, billing service, AI
+The v0.3 core has no database, auth service, web dashboard, billing service, AI
 provider integration, background worker, autonomous pentest engine or automatic
 code patcher. Those capabilities require their own design and verification;
 the mode names do not imply they are built into the CLI.

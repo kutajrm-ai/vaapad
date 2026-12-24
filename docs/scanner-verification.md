@@ -1,5 +1,8 @@
 # VAAPAD 0.2 scanner verification
 
+This is the historical 0.2 report. See [version 0.3 verification](verification-0.3.md)
+for expanded language/framework checks and automatic CI.
+
 ## Delivered
 
 - `vpad audit` with explicit `dependencies`, `secrets` and `code` adapters.

@@ -19,3 +19,6 @@ Run `python3 -m unittest discover -s tests -v` for code changes. Regenerate
 changes. Preserve stable control IDs. Report limitations candidly. Integration
 failures block the evidence gate even with `--allow-unchecked`. Run opt-in live
 scanner tests when changing adapters; document versions and network requirements.
+Regenerate `docs/rule-coverage.md` after rule/language catalog changes. Every rule
+needs positive and safe fixtures. Do not suppress real dependency advisories to
+make CI pass; document blockers separately from failed implementation tests.

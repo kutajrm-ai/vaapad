@@ -25,6 +25,10 @@ assistant/model/tool versions; do not assume identical results across assistants
 
 ## Planned integrations; not implemented
 
+Version 0.3 expands the code catalog to 32 rules across 12 languages, adds paired
+fixtures and automatic tests/scans. See `rule-coverage.md` and `ci.md` for actual
+scope and the upstream scanner-tooling dependency blocker.
+
 1. Broader code rule/language coverage, SBOM support, more dependency formats and
    scanner compatibility matrices, preserving explicit partial-failure reporting.
 2. Browser-based accessibility, visual, real-device and performance evidence,

@@ -6,7 +6,7 @@ Give your coding assistant a shared playbook for product documentation, design,
 engineering, testing, security, databases and deployment. Use short commands such
 as **VPAD PO**, **VPAD UI UX**, **VPAD V** and **VPAD VI** in the assistant.
 
-VAAPAD 0.2 is a working command-line tool plus portable AI workflows, with **17
+VAAPAD 0.3 is a working command-line tool plus portable AI workflows, with **17
 modes and 110 starting controls**. The Python core has no runtime dependencies,
 telemetry, model calls or API-key requirement. Optional deep scans use separately
 installed tools. It is not an autonomous hosted agent: your
@@ -105,7 +105,7 @@ vpad gate audit.json
 Choose individual checks with `--scanner dependencies`, `--scanner secrets`, or
 `--scanner code`; repeat the option to combine them. `--allow-network` permits
 dependency metadata queries to advisory services. Code analysis uses bundled
-Python/JavaScript/TypeScript rules locally with metrics and version checks off.
+32 structural rules across 12 languages locally with metrics and version checks off.
 Git history scanning checks all locally reachable refs and HEAD. Tools do not
 install dependencies, run build scripts, verify live credentials or apply fixes.
 
@@ -116,6 +116,9 @@ exit `1` means completed scans found leads at the selected severity or a source
 budget was reached. No-match results never verify a security control.
 
 See [installation, privacy, coverage and scanner tests](docs/scanners.md).
+The [rule coverage matrix](docs/rule-coverage.md) lists every language and framework
+pattern. [CI tests and scans](docs/ci.md) run automatically and surface incomplete
+checks and dependency findings, including the current upstream scanner-tooling blocker.
 
 ## Evidence and release gates
 
@@ -161,11 +164,11 @@ does not approve a release. A clean heuristic scan leaves all 110 controls open.
 - [Roadmap](docs/roadmap.md)
 - [Verification report and open work](docs/launch-report.md)
 - [Scanner integration verification](docs/scanner-verification.md)
+- [Version 0.3 verification](docs/verification-0.3.md)
 - [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
 Run the test suite with `python3 -m unittest discover -s tests -v`.
-The [GitHub Actions template](examples/github-actions/README.md) needs activation;
-the publishing token did not have permission to install workflows.
+See [GitHub Actions setup, scope and status](docs/ci.md).
 
 VAAPAD is an independent project. The name is inspired by the fictional fighting
 style; no Star Wars, Lucasfilm, Disney, Apple, Google or OWASP affiliation or

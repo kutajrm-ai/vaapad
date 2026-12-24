@@ -12,7 +12,7 @@ from . import __version__
 from .catalog import asset
 from .process import environment, run
 from .scanner import MAX_FINDINGS, scan
-from .snapshot import snapshot
+from .snapshot import LANGUAGES, snapshot
 
 TOOLS = {"dependencies": "osv-scanner", "secrets": "gitleaks", "code": "semgrep"}
 RUN_STATUSES = {"completed", "partial", "missing_tool", "network_disabled", "no_targets",
@@ -99,7 +99,9 @@ def parse_semgrep(data, root, known):
         severity = 'high' if rule['severity'] == 'ERROR' else 'medium'
         # Never copy message, lines, metavars, traces or arbitrary rule metadata.
         results.append(_finding('semgrep', rule['id'], rule['metadata']['control'], severity, path, line,
-                                'Code pattern: ' + rule['id'].removeprefix('vpad.'), rule['message']))
+                                'Code pattern: ' + rule['id'].removeprefix('vpad.'), rule['message'],
+                                languages=rule['languages'],
+                                **({'framework': rule['metadata']['framework']} if 'framework' in rule['metadata'] else {})))
     scanned = {_relative(p, root, known) for p in paths['scanned']}
     incomplete = bool(data['errors']) or set(known) != scanned or bool(paths.get('skipped'))
     return results, incomplete, len(scanned)
@@ -252,6 +254,8 @@ def _adapter(kind, root, workspace, allow_network, timeout):
                     '--oss-only', '--no-autofix', '--jobs=1', '--timeout=5', '--max-target-bytes=1000000',
                     '--project-root', str(target), str(target)]
             accepted = {0, 1}
+            record['coverage']['languages'] = sorted(LANGUAGES)
+            record['coverage']['rules'] = len(RULES)
     result = run(argv, workspace, env, timeout)
     if result.status != 'completed':
         record['status'] = result.status
@@ -311,7 +315,7 @@ def audit(project, scanners=None, allow_network=False, timeout=60):
         'No runtime, hosted database, live infrastructure or exploit tests were performed.',
         'Optional executables must be installed separately. No automatic fixes or package/build scripts run.',
         'Dependency audits require --allow-network and disclose dependency metadata to advisory services.',
-        'Code analysis uses bundled Python/JavaScript/TypeScript rules in a bounded config-free snapshot.',
+        'Code analysis uses bundled language/framework rules in a bounded config-free snapshot; coverage is not comprehensive.',
         'History includes local refs and HEAD only, not unfetched branches, reflogs, unreachable objects or uncommitted changes.',
         'Raw tool output is discarded. Reports contain potentially sensitive paths and dependency names.']
     with tempfile.TemporaryDirectory(prefix='vpad-audit-') as temp:

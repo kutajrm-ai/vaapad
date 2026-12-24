@@ -54,7 +54,7 @@ there is no silent compatibility fallback.
 | --- | --- | --- |
 | `dependencies` | OSV-Scanner reads explicit lockfile copies and queries known advisories. | No installs, transitive manifest resolution, call-graph analysis, build scripts or automatic upgrades. Matching an advisory does not prove exploitability. |
 | `secrets` | Gitleaks built-in rules inspect commits reachable from local refs and HEAD, including locally available tag/branch history. | No fetch, credential validation, rotation, history rewrite, unreachable objects or reflog scan. Shallow clones are partial. Uncommitted files use the separate heuristics. |
-| `code` | Semgrep community engine runs eight bundled original structural rules on Python, JS and TS snapshots. | No registry rules, remote analysis, autofix, full-program proof or claim of comprehensive language/framework coverage. |
+| `code` | Semgrep community engine runs 32 bundled structural rules across 12 languages. | No registry rules, remote analysis, autofix, full-program proof or claim of comprehensive language/framework coverage. |
 
 Selected dependency filenames are `package-lock.json`, `npm-shrinkwrap.json`,
 `yarn.lock`, `pnpm-lock.yaml`, `Cargo.lock`, `composer.lock`, `poetry.lock`,
@@ -66,13 +66,12 @@ unresolved ranges, other lockfile names, system/image packages and SBOMs are not
 covered in this release. Relative requirements includes and URLs are not resolved
 by VPAD; review such inputs and missing coverage separately.
 
-Code inputs are `.py`, `.js`, `.jsx`, `.ts`, `.tsx`, `.mjs` and `.cjs`. Rules cover
-Python shell execution, dynamic evaluation, pickle deserialization, inline SQL
-formatting and disabled HTTP certificate verification; JS/TS dynamic evaluation,
-HTML sinks and selected Node shell calls. These identify review leads. Data flow,
-authorization, business logic, database policies and deployed behavior still need
-other evidence. Other languages and frontend templates are not analyzed by these
-rules. See `vpad/data/semgrep-rules.json` for the actual rule definitions.
+Code inputs and rule coverage are listed in the generated [coverage matrix](rule-coverage.md).
+`vpad/data/languages.json` drives selected extensions; `semgrep-rules.json` contains
+the actual definitions. Framework patterns identify review leads, not full
+framework audits. Authorization, business logic, database policies and deployed
+behavior still need other evidence. Unsupported languages/templates are not
+analyzed; syntax errors or unscanned selected files remain partial coverage.
 
 ## Isolation, privacy and budgets
 
@@ -162,4 +161,4 @@ VPAD_LIVE_SCANNERS=1 VPAD_LIVE_NETWORK=1 python3 -m unittest discover -s tests -
 Without `VPAD_LIVE_NETWORK=1`, the live OSV test is skipped. If live testing is
 requested but a required tool is missing, the test fails. CI activation still
 requires an authorized GitHub workflow credential; the repository includes a
-ready-to-enable template.
+workflow configuration and reports scanner-tooling dependency blockers explicitly.

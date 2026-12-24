@@ -1,0 +1,43 @@
+{
+  "python": [
+    ".py"
+  ],
+  "javascript": [
+    ".js",
+    ".jsx",
+    ".mjs",
+    ".cjs"
+  ],
+  "typescript": [
+    ".ts",
+    ".tsx"
+  ],
+  "go": [
+    ".go"
+  ],
+  "java": [
+    ".java"
+  ],
+  "csharp": [
+    ".cs"
+  ],
+  "php": [
+    ".php"
+  ],
+  "ruby": [
+    ".rb"
+  ],
+  "kotlin": [
+    ".kt",
+    ".kts"
+  ],
+  "swift": [
+    ".swift"
+  ],
+  "rust": [
+    ".rs"
+  ],
+  "dart": [
+    ".dart"
+  ]
+}

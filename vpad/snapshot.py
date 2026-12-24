@@ -1,12 +1,15 @@
 """Copy only bounded, regular scanner inputs into a private, config-free snapshot."""
 
 import os
+import json
 import stat
 from pathlib import Path
 
 from .scanner import EXCLUDED, MAX_FILE, MAX_FILES, MAX_TOTAL
+from .catalog import asset
 
-CODE_EXTENSIONS = {".py", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs"}
+LANGUAGES = json.loads(asset('languages.json'))
+CODE_EXTENSIONS = {extension for extensions in LANGUAGES.values() for extension in extensions}
 LOCKFILES = {"package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml",
              "Cargo.lock", "composer.lock", "poetry.lock", "Pipfile.lock", "uv.lock",
              "requirements.txt", "go.sum", "packages.lock.json", "Gemfile.lock", "pubspec.lock"}

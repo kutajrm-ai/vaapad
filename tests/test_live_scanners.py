@@ -34,30 +34,32 @@ class LiveScannerTests(unittest.TestCase):
 
     def test_semgrep_every_bundled_rule_and_safe_control(self):
         self.require('semgrep')
-        # Files live under tests/ deliberately, to check that implicit exclusions are disabled.
+        cases = json.loads((Path(__file__).parent / 'fixtures' / 'semgrep_cases.json').read_text())
         target = self.root / 'tests'
         target.mkdir()
-        (target / 'unsafe.py').write_text('''import os, subprocess, pickle, requests
-value = input()
-subprocess.run(value, shell=True)
-eval(value)
-pickle.loads(value)
-database.execute(f"SELECT * FROM rows WHERE id = {value}")
-requests.get("https://example.invalid", verify=False)
-''')
-        (target / 'unsafe.ts').write_text('''import * as child_process from "child_process";
-eval(request.body.code);
-element.innerHTML = request.body.html;
-child_process.exec(request.body.command);
-''')
-        # Target settings and comments must not suppress findings.
+        for index, case in enumerate(cases):
+            (target / f"{index}-{case['filename']}").write_text(case['unsafe'])
+        # Neither target ignore files nor implicit test-folder exclusions may suppress coverage.
         (self.root / '.semgrepignore').write_text('*\n')
         (self.root / '.gitignore').write_text('*\n')
         report = audit(self.root, ['code'])
-        self.assertEqual(report['scanner_runs'][0]['status'], 'completed')
+        self.assertEqual(report['scanner_runs'][0]['status'], 'completed', report['scanner_runs'])
         findings = [f for f in report['findings'] if f.get('scanner') == 'semgrep']
         self.assertEqual({f['rule'] for f in findings}, set(RULES))
-        self.assertNotIn('request.body.command', json.dumps(findings))
+        for index, case in enumerate(cases):
+            with self.subTest(rule=case['rule']):
+                self.assertTrue(any(f['rule'] == case['rule'] and f['path'] == f"tests/{index}-{case['filename']}" for f in findings))
+        self.assertNotIn('request.query.next', json.dumps(findings))
+
+    def test_semgrep_safe_fixtures_for_every_rule(self):
+        self.require('semgrep')
+        cases = json.loads((Path(__file__).parent / 'fixtures' / 'semgrep_cases.json').read_text())
+        for index, case in enumerate(cases):
+            (self.root / f"{index}-{case['filename']}").write_text(case['safe'])
+        report = audit(self.root, ['code'])
+        self.assertEqual(report['scanner_runs'][0]['status'], 'completed', report['scanner_runs'])
+        findings = [f for f in report['findings'] if f.get('scanner') == 'semgrep']
+        self.assertEqual(findings, [])
 
     def test_semgrep_clean_code_has_no_ast_findings_and_no_verified_controls(self):
         self.require('semgrep')
