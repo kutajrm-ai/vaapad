@@ -23,7 +23,7 @@ assistant/model/tool versions; do not assume identical results across assistants
 - Bounded tool processes and private snapshots that bypass target scanner config.
 - Deterministic contract/failure tests and opt-in real-scanner synthetic tests.
 
-## Planned integrations; not implemented
+## Implemented in 0.3 and 0.3.1
 
 Version 0.3 expands the code catalog to 32 rules across 12 languages, adds paired
 fixtures and automatic tests/scans. See `rule-coverage.md` and `ci.md` for actual
@@ -32,6 +32,16 @@ scope and the upstream scanner-tooling dependency blocker.
 Version 0.3.1 resolves that blocker with a reviewed dependency-repaired Semgrep
 wheel, full inventory scanning and compatibility/advisory regressions. See
 `dependency-repair.md` for the maintenance and upstream replacement plan.
+
+## Implemented in 0.4
+
+- 16 distinct host-assistant contracts with executable session preparation.
+- Bounded stack/route/test/schema/deployment and asset inventory; static HTML leads.
+- Private role-specific working drafts, legal intake, remediation report imports,
+  reviewed-evidence validation and ALL assessment-only child aggregation.
+- Per-role preparation/completion and failure-path regression tests.
+
+## Planned integrations; not implemented
 
 1. Broader code rule/language coverage, SBOM support, more dependency formats and
    scanner compatibility matrices, preserving explicit partial-failure reporting.

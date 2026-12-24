@@ -73,7 +73,20 @@ established tools for secret history, dependency advisories, semantic analysis,
 accessibility and runtime testing. Adapters should run without production
 credentials by default. Do not execute arbitrary commands from target config.
 
-The v0.3 core has no database, auth service, web dashboard, billing service, AI
+The v0.4 core has no database, auth service, web dashboard, billing service, AI
 provider integration, background worker, autonomous pentest engine or automatic
 code patcher. Those capabilities require their own design and verification;
 the mode names do not imply they are built into the CLI.
+
+## Host-assisted role runtime in 0.4
+
+`vpad/data/agents.json` defines 16 role contracts. `vpad/project.py` discovers
+bounded source inputs and hashes supported files, including bounded image/font
+assets. `vpad/webchecks.py` adds static HTML leads. `vpad/agents.py` routes discovery
+and scanner results to private role sessions and draft artifacts. `vpad/completion.py`
+validates host evidence, required checks, current hashes and implementation records.
+`run ALL` shares one discovery/scan across 16 assessment-only child sessions.
+
+This is an executable preparation/evidence layer around host-assistant workflows,
+not an autonomous model runtime. No provider credentials, unrestricted target
+command runner or automatic production writes are introduced. See [role contracts](agents.md).

@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -11,18 +10,9 @@ from .catalog import asset, brief, controls, mode_name, modes
 from .report import SEVERITY, gate, markdown
 from .scanner import scan
 from .integrations import TOOLS, audit
-
-
-def _write_private(path, text):
-    """Exclusive creation: never overwrite a user's artifact or follow a symlink."""
-    requested = Path(path).absolute()
-    # Resolve the caller-selected directory, including macOS /tmp -> /private/tmp.
-    # The final filename still uses O_EXCL, which also rejects existing symlinks.
-    path = requested.parent.resolve() / requested.name
-    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    with os.fdopen(fd, "w", encoding="utf-8") as handle:
-        handle.write(text)
+from .agents import prepare
+from .completion import verify_run
+from .storage import write_private as _write_private
 
 
 def initialize(project):
@@ -74,6 +64,21 @@ def parser():
     deep.add_argument("--format", choices=["json", "markdown"], default="markdown")
     deep.add_argument("--output", help="Create a new private report file (no overwrite)")
     deep.add_argument("--fail-on", choices=SEVERITY, default="high")
+    run = sub.add_parser("run", help="Prepare a role session; the host assistant completes the work")
+    run.add_argument("mode", nargs="+")
+    run.add_argument("--project", default=".")
+    run.add_argument("--output", help="Create a new private run directory")
+    run.add_argument("--style", choices=["preserve", "apple", "google"], default="preserve")
+    run.add_argument("--context", help="Local business-intake JSON; never credentials or customer records")
+    run.add_argument("--assessment", help="Existing same-project assessment to revalidate, especially for VI")
+    run.add_argument("--scanner", action="append", choices=TOOLS)
+    run.add_argument("--allow-network", action="store_true")
+    run.add_argument("--timeout", type=int, default=60)
+    verify = sub.add_parser("verify-run", help="Validate reviewed role artifacts, checks and current file hashes")
+    verify.add_argument("run_folder")
+    verify.add_argument("--project", help="Required scope when the run is outside project/.vpad")
+    verify.add_argument("--evidence", help="Alternative local evidence JSON")
+    verify.add_argument("--format", choices=["json", "text"], default="text")
     release = sub.add_parser("gate", help="Validate reviewed JSON report; unknown controls block by default")
     release.add_argument("report")
     release.add_argument("--fail-on", choices=SEVERITY, default="high")
@@ -89,7 +94,7 @@ def main(argv=None):
             if hasattr(stream, 'reconfigure'):
                 stream.reconfigure(encoding='utf-8', errors='replace')
     argv = list(sys.argv[1:] if argv is None else argv)
-    known = {"list", "init", "prompt", "scan", "audit", "gate", "-h", "--help", "--version"}
+    known = {"list", "init", "prompt", "scan", "audit", "gate", "run", "verify-run", "-h", "--help", "--version"}
     # Natural aliases are briefs, including V; only 'scan' executes heuristics.
     if argv and argv[0] not in known:
         argv.insert(0, "prompt")
@@ -97,9 +102,10 @@ def main(argv=None):
     args = p.parse_args(argv)
     try:
         if args.action == "list":
-            print("VAAPAD host-assistant workflows (CLI prints instructions; it does not run a model):\n")
+            print("VAAPAD: 16 host-assistant roles plus ALL assessment (no model is called by the CLI):\n")
             for key, spec in modes().items():
                 print(f"VPAD {key:7} {spec['title']}")
+            print("\nUse vpad run MODE --project APP to prepare a session; vpad verify-run checks completion evidence.")
             print("\nAliases: UIUX → UI UX; FIBE → BE. Styles: preserve, apple, google.")
             return 0
         if args.action == "init":
@@ -114,6 +120,23 @@ def main(argv=None):
             else:
                 print(content, end="")
             return 0
+        if args.action == "run":
+            folder, manifest = prepare(" ".join(args.mode), args.project, output=args.output,
+                                       style=args.style, context=args.context, assessment=args.assessment,
+                                       scanners=args.scanner, allow_network=args.allow_network, timeout=args.timeout)
+            print(f"Prepared VPAD {manifest['mode']}: {folder} ({manifest['state']}).")
+            print("Host assistant work remains. Read HANDOFF.md; preparation is not completion.")
+            return 0
+        if args.action == "verify-run":
+            result = verify_run(args.run_folder, project=args.project, evidence=args.evidence)
+            if args.format == 'json':
+                print(json.dumps(result, indent=2))
+            else:
+                print("Evidence complete." if result['complete'] else "INCOMPLETE")
+                for reason in result['reasons']:
+                    print('- ' + reason)
+                print("Checks supplied evidence and file consistency; not independent proof of quality or safety.")
+            return 0 if result['complete'] else 1
         if args.action in {"scan", "audit"}:
             report = (scan(args.project, args.domain) if args.action == 'scan' else
                       audit(args.project, args.scanner, args.allow_network, args.timeout))

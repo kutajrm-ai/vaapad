@@ -65,3 +65,10 @@ test confirms that reintroducing MCP 1.29.0 still fails the check.
 
 Results should be read from the repository's Actions tab. A failed vulnerability
 scan can be a correctly functioning check; it is distinct from a failed test.
+
+## Agent workflow coverage in 0.4
+
+The automatically discovered suite includes individual preparation and completion
+contract tests for all 16 roles, plus shared failure-path tests. These exercise
+the host-assistant workflow runtime; they do not call an AI provider, browser,
+production database or cloud account. See [the verification scope](verification-0.4.md).

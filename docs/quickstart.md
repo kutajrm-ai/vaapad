@@ -93,3 +93,14 @@ source budget coverage limits; `2` means invalid input/file error or an incomple
 requested integration. For `gate`, `0`
 means the supplied report satisfies the chosen policy, `1` blocks, `2` is invalid.
 Unknown controls still block the default gate after a clean scan.
+
+## Evidence-backed role sessions
+
+Use `vpad run PO --project /path/to/app` or another role instead of only printing
+its brief. Open the generated HANDOFF.md in the coding assistant and ask it to
+finish the role's work, required artifacts and evidence.json, then execute
+`vpad verify-run RUN_FOLDER`. For LEGAL provide completed business intake through
+`--context`; never guess jurisdictions. See [the completion guide](agents.md).
+`run` returns 0 for successful preparation, not completion. `verify-run` returns
+0 for consistent complete supplied evidence, 1 for incomplete work and 2 for invalid
+input. This is separate from the more conservative all-control release gate.

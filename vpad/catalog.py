@@ -36,6 +36,15 @@ def brief(mode, style="preserve"):
              f"\nIntent: {spec['intent']}", f"\nDesign style: {style}.",
              "\n" + asset(f"design-{style}.md"), "\n## Deliverables"]
     lines.extend(f"- {item}" for item in spec["deliverables"])
+    profiles = json.loads(asset('agents.json'))
+    if mode in profiles:
+        profile = profiles[mode]
+        lines += ["\n## Role execution", *[f"{i}. {step}" for i, step in enumerate(profile['steps'], 1)],
+                  "\nRequired artifacts: " + ', '.join(profile['artifacts']),
+                  "Required verifications: " + ', '.join(profile['verifications']),
+                  "Prepare with vpad run; execute in the host assistant; verify with vpad verify-run."]
+    else:
+        lines.append("\nALL prepares each of the 16 roles as assessment-only sessions; every child must be verified.")
     lines.append("\n## Applicable starting checks")
     lines.extend(f"- {c['id']} [{c['priority']}] {c['title']} — Verify: {c['verify']}" for c in selected)
     lines.append("\nRecord applicability, evidence, owner, fix, test and remaining risk for each check. "

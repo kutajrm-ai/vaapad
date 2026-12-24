@@ -6,8 +6,8 @@ Give your coding assistant a shared playbook for product documentation, design,
 engineering, testing, security, databases and deployment. Use short commands such
 as **VPAD PO**, **VPAD UI UX**, **VPAD V** and **VPAD VI** in the assistant.
 
-VAAPAD 0.3.1 is a working command-line tool plus portable AI workflows, with **17
-modes and 110 starting controls**. The Python core has no runtime dependencies,
+VAAPAD 0.4.0 is a working command-line tool plus portable AI workflows, with **16 roles, an ALL assessment
+mode and 110 starting controls**. The Python core has no runtime dependencies,
 telemetry, model calls or API-key requirement. Optional deep scans use separately
 installed tools. It is not an autonomous hosted agent: your
 coding assistant performs the code review, redesign and implementation using
@@ -92,6 +92,30 @@ The CLI supports those names as execution-brief aliases, case-insensitively:
 that actually runs the local heuristics.** `vpad prompt VI` prints the remediation
 workflow. `UIUX`, `UI`, `UX`, `FRONTEND`, `BACKEND`, `TEST` and `SECURITY` are aliases.
 
+## Run and verify a role
+
+```bash
+vpad run PO --project /path/to/app
+vpad run UI UX --project /path/to/app --style apple
+vpad run V --project /path/to/app --scanner code --scanner secrets
+vpad run VI --project /path/to/app --assessment /path/to/assessment.json
+vpad run LEGAL --project /path/to/app --context /path/to/business-intake.json
+vpad run ALL --project /path/to/app
+vpad verify-run /path/to/app/.vpad/runs/RUN_ID --format json
+```
+
+`run` executes bounded discovery, static HTML checks and selected scanners, then
+creates a private session with role-specific draft artifacts, `HANDOFF.md` and
+`evidence.example.json`. Your coding assistant performs the role's work and
+records reviewed artifacts, actual checks and source changes in `evidence.json`.
+`verify-run` rejects drafts, missing checks, stale hashes and incomplete requested
+scanners. ALL prepares 16 assessment-only child sessions and checks every child.
+No model is called and no target scripts, database writes or deployments run.
+Preparation is not completion; successful evidence validation is an attestation
+check, not independent proof of the assistant's claims or release approval.
+
+See [all 16 role contracts and the completion guide](docs/agents.md).
+
 ## Deeper scanner integrations
 
 Install OSV-Scanner 2.x, Gitleaks 8.x and Semgrep 1.x from their official
@@ -167,6 +191,7 @@ does not approve a release. A clean heuristic scan leaves all 110 controls open.
 - [Scanner integration verification](docs/scanner-verification.md)
 - [Version 0.3 verification](docs/verification-0.3.md)
 - [Dependency repair and CI verification](docs/verification-0.3.1.md)
+- [Agent workflow verification](docs/verification-0.4.md)
 - [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
 Run the test suite with `python3 -m unittest discover -s tests -v`.

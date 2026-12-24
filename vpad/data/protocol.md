@@ -62,3 +62,22 @@ measured need. Audit installed dependencies using the stack's maintained tools;
 do not run force upgrades without understanding compatibility and testing.
 Do not promise lawsuit prevention, compliance, an App Store approval, or that an
 app is safe. State the practical limits of each review.
+
+## Prepared role sessions
+
+When the CLI is available, use `vpad run MODE --project APP` (with `--style`,
+`--context` or explicit scanner options as appropriate). Read that run's HANDOFF.md
+and agents.json contract. The command prepares working drafts; it does not perform
+the host assistant's review, redesign, fixes or runtime tests. Complete the role's
+steps and required artifacts using the actual application. Review each artifact,
+replace its draft status and write evidence.json from evidence.example.json.
+Never copy the example as if its checks had run. Use current SHA-256 file hashes
+and actual verification results, then run `vpad verify-run RUN_FOLDER`.
+
+Unavailable browser/device/database/cloud checks remain not_run and incomplete;
+not_applicable requires a true scope-specific reason, not missing access. An
+assessment can complete while reporting failed checks as explicit remaining work;
+an implementation cannot complete with failed required checks. VI needs a verified
+disposition for every finding. ALL creates assessment-only children even for roles
+that normally implement changes; do not modify application files during ALL.
+A passed role evidence check never replaces the full release gate or human review.

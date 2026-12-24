@@ -1,0 +1,313 @@
+{
+  "PO": {
+    "kind": "assessment",
+    "steps": [
+      "Read the application entrypoints, routes, data model and existing product documents; distinguish observed features from assumptions.",
+      "Document users, goals, non-goals and complete journeys, with explicit owner questions for unknown business facts.",
+      "Write requirements and Given/When/Then acceptance criteria; build a prioritized backlog with evidence and dependencies.",
+      "Complete setup, user/admin documentation and architecture decisions from verified behavior."
+    ],
+    "artifacts": {
+      "requirements.md": "Product requirements and acceptance criteria",
+      "backlog.json": "Prioritized backlog",
+      "product-documentation.md": "Setup, user/admin documentation and journeys"
+    },
+    "verifications": [
+      "source_review",
+      "requirements_review"
+    ],
+    "required_context": []
+  },
+  "SM": {
+    "kind": "assessment",
+    "steps": [
+      "Read the backlog and team context; identify capacity, estimates and dependencies without inventing velocity.",
+      "Create a sprint goal and plan; label capacity/estimation assumptions and escalate blockers.",
+      "Define Ready/Done, review/retro cadence and release evidence requirements.",
+      "Record risk owners, next actions and retrospective measures."
+    ],
+    "artifacts": {
+      "sprint-plan.md": "Sprint goal, capacity and delivery plan",
+      "working-agreements.md": "Ready/Done and ceremonies",
+      "risk-register.json": "Risks, blockers and ownership"
+    },
+    "verifications": [
+      "plan_review",
+      "dependency_review"
+    ],
+    "required_context": []
+  },
+  "UI UX": {
+    "kind": "implementation",
+    "steps": [
+      "Inspect the existing design system and critical user journeys; collect baseline screenshots when a browser is available.",
+      "Use the selected design direction and review candidate tokens; preserve the brand unless the user requests a redesign.",
+      "Implement responsive semantic components with loading, empty, error and success states; preserve existing functionality.",
+      "Verify keyboard, focus, contrast, zoom/reflow, reduced motion and representative screen sizes; record missing browser/device access."
+    ],
+    "artifacts": {
+      "design-review.md": "Journeys, design decisions and implementation",
+      "design-tokens.css": "Reviewed candidate design tokens",
+      "interaction-test-plan.md": "Responsive and accessibility evidence"
+    },
+    "verifications": [
+      "responsive",
+      "keyboard",
+      "contrast",
+      "regression"
+    ],
+    "required_context": []
+  },
+  "FE": {
+    "kind": "implementation",
+    "steps": [
+      "Map frontend routes, components, state, assets and third-party scripts; inspect actual browser/server boundaries.",
+      "Review frontend security, static accessibility leads, loading states and measured bundle/rendering costs.",
+      "Implement scoped component, validation, output-encoding and performance fixes using existing conventions.",
+      "Run regression, responsive and accessibility checks and document before/after evidence."
+    ],
+    "artifacts": {
+      "frontend-review.md": "Frontend architecture and findings",
+      "implementation-plan.json": "Scoped fixes and regression evidence"
+    },
+    "verifications": [
+      "source_review",
+      "responsive",
+      "regression"
+    ],
+    "required_context": []
+  },
+  "BE": {
+    "kind": "implementation",
+    "steps": [
+      "Trace API routes through identity, authorization, validation, business logic, database and external integrations.",
+      "Review ownership isolation, admin/service permissions, prices, payments, webhooks, timeouts and response minimization.",
+      "Implement bounded server-side fixes and reversible migrations; prepare rollback before production changes.",
+      "Test anonymous, two-user and privileged paths, invalid input, failures and replay/idempotency behavior with synthetic data."
+    ],
+    "artifacts": {
+      "api-review.md": "API contracts, trust boundaries and fixes",
+      "implementation-plan.json": "Server changes and regression coverage"
+    },
+    "verifications": [
+      "authorization",
+      "input_validation",
+      "regression"
+    ],
+    "required_context": []
+  },
+  "V": {
+    "kind": "assessment",
+    "steps": [
+      "Review local leads and run requested installed scanners; record failures and unsupported coverage.",
+      "Trace each lead into actual code and look for counterevidence; confirm only with safe in-scope reproduction.",
+      "Assess relevant API, database, storage, mobile and deployment controls without live probing outside explicit scope.",
+      "Produce prioritized findings, recommendations, regression cases and unresolved checks."
+    ],
+    "artifacts": {
+      "findings.json": "Reviewed vulnerability findings",
+      "remediation-plan.md": "Prioritized fixes and safe reproductions"
+    },
+    "verifications": [
+      "finding_review",
+      "scope_review"
+    ],
+    "required_context": []
+  },
+  "VI": {
+    "kind": "implementation",
+    "steps": [
+      "Read the supplied assessment, or assess first; revalidate every finding against the current application.",
+      "Implement confirmed, scoped local fixes; preserve user edits and do not perform production changes implicitly.",
+      "Prepare migration/rollback plans for data changes and record deferred/not-reproduced findings with reasons.",
+      "Reproduce affected behavior before and after fixes, run regression checks and record each disposition."
+    ],
+    "artifacts": {
+      "remediation-plan.json": "Finding dispositions and implemented fixes",
+      "verification.md": "Before/after and regression evidence"
+    },
+    "verifications": [
+      "finding_review",
+      "regression",
+      "rollback_review"
+    ],
+    "required_context": []
+  },
+  "QA": {
+    "kind": "implementation",
+    "steps": [
+      "Map acceptance criteria and critical journeys to existing tests; identify meaningful uncovered risks.",
+      "Implement unit, integration and end-to-end tests in the existing stack using synthetic data.",
+      "Have the host assistant run authorized tests and record real commands, expected/actual outcomes and failures.",
+      "Include accessibility, authorization, payments and resilience where applicable; separate unexecuted coverage."
+    ],
+    "artifacts": {
+      "test-matrix.json": "Risk-based executable test coverage",
+      "test-results.md": "Actual test execution and remaining gaps"
+    },
+    "verifications": [
+      "test_execution",
+      "coverage_review"
+    ],
+    "required_context": []
+  },
+  "DB": {
+    "kind": "implementation",
+    "steps": [
+      "Inspect schema, constraints, effective grants, RLS/storage policy and application query paths.",
+      "Test tenant/role permissions with synthetic data and measure representative query plans using authorized access.",
+      "Prepare safe index/schema changes with expand/contract, backups, staging validation and rollback.",
+      "Verify migrations, restore behavior, pooling and data integrity; report hosted checks that cannot run locally."
+    ],
+    "artifacts": {
+      "schema-review.md": "Schema, permissions and query assessment",
+      "migration-plan.md": "Staging migration, backup and rollback evidence"
+    },
+    "verifications": [
+      "permission_review",
+      "migration_safety",
+      "rollback_review"
+    ],
+    "required_context": []
+  },
+  "DEVOPS": {
+    "kind": "implementation",
+    "steps": [
+      "Inventory deployment, CI/CD, identity, networking, secrets configuration, edge controls and observability.",
+      "Measure reliability, locality and cost; inspect enforceable resource/spend limits and recovery arrangements.",
+      "Implement safe local infrastructure configuration and a staged rollout plan; do not deploy implicitly.",
+      "Validate configuration and rehearse rollback/restore in authorized staging environments."
+    ],
+    "artifacts": {
+      "deployment-review.md": "Infrastructure findings and local configuration",
+      "rollout-plan.md": "Release, rollback and recovery plan"
+    },
+    "verifications": [
+      "config_validation",
+      "rollback_review"
+    ],
+    "required_context": []
+  },
+  "SEC": {
+    "kind": "assessment",
+    "steps": [
+      "Map trust boundaries, sensitive data, identities, abuse cases and existing controls.",
+      "Review authentication, permissions, dependency/secret leads and incident detection with redacted evidence.",
+      "Create a threat model, incident runbook and actionable grouped alert/escalation plan.",
+      "Assign remediation owners and document residual risk and checks requiring runtime access."
+    ],
+    "artifacts": {
+      "threat-model.md": "Threats, controls and residual risk",
+      "incident-response.md": "Detection, triage, escalation and recovery"
+    },
+    "verifications": [
+      "threat_review",
+      "scope_review"
+    ],
+    "required_context": []
+  },
+  "ARCH": {
+    "kind": "assessment",
+    "steps": [
+      "Map observed components, routes, data stores, integrations and deployment trust boundaries.",
+      "Review tenant isolation, contracts, coupling, failure modes and operational complexity against product goals.",
+      "Document architecture diagrams and decisions with alternatives and tradeoffs.",
+      "Prioritize staged improvements and explicitly identify unverified topology assumptions."
+    ],
+    "artifacts": {
+      "architecture.md": "System, component and data-flow architecture",
+      "decisions.md": "Architecture decisions and staged improvements"
+    },
+    "verifications": [
+      "source_review",
+      "architecture_review"
+    ],
+    "required_context": []
+  },
+  "MOBILE": {
+    "kind": "implementation",
+    "steps": [
+      "Inspect native/cross-platform entrypoints, permissions, credential storage, networking and deep links.",
+      "Review WebViews, sensitive data, offline/retry/conflict behavior and platform privacy declarations.",
+      "Implement scoped mobile fixes and account lifecycle/purchase restoration behavior where applicable.",
+      "Run representative device, accessibility, permissions and offline lifecycle checks; report unavailable devices."
+    ],
+    "artifacts": {
+      "mobile-review.md": "Mobile findings, platform behavior and fixes",
+      "device-test-matrix.json": "Device, permissions, offline and accessibility evidence"
+    },
+    "verifications": [
+      "device",
+      "permissions",
+      "regression"
+    ],
+    "required_context": []
+  },
+  "PERF": {
+    "kind": "implementation",
+    "steps": [
+      "Capture a repeatable baseline with environment, devices, network and relevant latency/resource metrics.",
+      "Inspect asset sizes, rendering, API/query paths and selected scanner leads; measure before choosing infrastructure.",
+      "Implement justified improvements with tenant-safe caching, bounded work, correct image priority and rollback.",
+      "Compare the same measurements after changes and record costs, regressions and remaining bottlenecks."
+    ],
+    "artifacts": {
+      "baseline.json": "Repeatable before/after measurements",
+      "optimization-plan.md": "Measured improvements and remaining bottlenecks"
+    },
+    "verifications": [
+      "baseline_measurement",
+      "after_measurement",
+      "regression"
+    ],
+    "required_context": []
+  },
+  "SEO": {
+    "kind": "implementation",
+    "steps": [
+      "Inventory public routes, rendered content, static metadata, links and indexing configuration.",
+      "Review canonical URLs, title/description, social preview rights, sitemap, robots, real status codes and structured data.",
+      "Implement scoped SEO corrections without exposing private routes or adding unsupported claims.",
+      "Verify rendered route metadata, links and deployment indexing behavior; record manual account-verification steps."
+    ],
+    "artifacts": {
+      "seo-review.md": "Public-route search readiness and fixes",
+      "route-audit.json": "Route metadata, link and indexing evidence"
+    },
+    "verifications": [
+      "route_metadata",
+      "link_checks"
+    ],
+    "required_context": []
+  },
+  "LEGAL": {
+    "kind": "assessment",
+    "steps": [
+      "Complete legal entity, jurisdiction, processing and payment intake; do not infer applicable law from code alone.",
+      "Inventory forms, cookies/SDKs, data flows, content claims and asset provenance.",
+      "Research current authoritative sources for the supplied jurisdictions; prepare accurate draft policies matching implementation.",
+      "Review consent and rights workflows, flag unknown asset rights and obtain qualified review where needed; do not publish implicitly."
+    ],
+    "artifacts": {
+      "intake.json": "Business and jurisdiction intake",
+      "privacy-policy.draft.md": "Privacy policy draft for review",
+      "terms.draft.md": "Terms draft for review",
+      "cookies.draft.md": "Cookie/storage notice draft",
+      "refunds.draft.md": "Refund and cancellation draft",
+      "rights-register.json": "Asset rights and claim evidence"
+    },
+    "verifications": [
+      "jurisdiction_review",
+      "policy_review"
+    ],
+    "required_context": [
+      "legal_entity",
+      "contact",
+      "operating_countries",
+      "customer_countries",
+      "data_categories",
+      "processors",
+      "payments"
+    ]
+  }
+}
